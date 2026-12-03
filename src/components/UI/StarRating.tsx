@@ -28,12 +28,15 @@ const StarRating: React.FC<StarRatingProps> = ({
 
     stars.push(
       <button
+        type="button"
         key={i}
+        aria-label={`${i + 1} / 5`}
+        aria-pressed={interactive ? i + 1 === rating : undefined}
         onClick={() => handleStarClick(i)}
         disabled={!interactive}
         className={`${
           interactive 
-            ? 'cursor-pointer hover:scale-110 transition-transform' 
+            ? 'inline-flex min-h-11 min-w-11 items-center justify-center cursor-pointer hover:scale-110 transition-transform'
             : 'cursor-default'
         }`}
       >

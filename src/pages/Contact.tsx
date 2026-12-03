@@ -1,324 +1,251 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Clock, Globe, Send } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, Clock, Copy, Globe, Mail, MapPin, MessageCircle, Phone, Plus, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import SEO from "../components/SEO/SEO";
+import { Kicker, Reveal, pad2 } from "../components/design/motion";
+import { CONTAINER, PageHero, WHATSAPP_NUMBER } from "../components/design/PageShell";
 
+const EMAIL = "ahmeddalhalabi1@gmail.com";
+const PHONE = "+905313345111";
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const inputClass =
+  "w-full rounded-xl border border-[var(--pd-line-strong)] bg-black/20 px-4 py-3.5 text-[15px] text-[var(--pd-text)] placeholder:text-[var(--pd-subtle)] transition-colors focus:border-cyan-400/60 focus:bg-black/30";
+
+/** Contact: quick actions in the hero, a message form beside the contact details, and short answers. */
 const Contact = () => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.dir() === "rtl";
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [copied, setCopied] = useState<string | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("pages.contact.whatsappMessage"))}`;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-      alert(t("contact.form.success"));
-    }, 2000);
+    const body = `${formData.message}\n\n${t("contact.form.name")}: ${formData.name}\n${t("contact.form.email")}: ${formData.email}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      title: t("contact.info.email.title"),
-      info: t("contact.info.email.value"),
-      link: "mailto:ahmeddalhalabi1@gmail.com",
-    },
-    {
-      icon: Phone,
-      title: t("contact.info.phone.title"),
-      info: t("contact.info.phone.value"),
-      link: "tel:+905313345111",
-    },
-    {
-      icon: MapPin,
-      title: t("contact.info.address.title"),
-      info: t("contact.info.address.value"),
-      link: "https://maps.google.com",
-    },
-    {
-      icon: Clock,
-      title: t("contact.info.hours.title"),
-      info: t("contact.info.hours.value"),
-      link: null,
-    },
-    {
-      icon: Globe,
-      title: t("contact.info.website.title"),
-      info: t("contact.info.website.value"),
-      link: "https://www.websitemy.com",
-    },
+  const copy = async (value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(value);
+      window.setTimeout(() => setCopied(null), 1800);
+    } catch {
+      /* Clipboard can be unavailable; the value stays visible to select by hand. */
+    }
+  };
+
+  const info = [
+    { icon: Mail, title: t("contact.info.email.title"), value: t("contact.info.email.value"), href: `mailto:${EMAIL}`, copyValue: EMAIL },
+    { icon: Phone, title: t("contact.info.phone.title"), value: t("contact.info.phone.value"), href: `tel:${PHONE}`, copyValue: PHONE },
+    { icon: MessageCircle, title: t("pages.contact.whatsappLabel"), value: PHONE, href: whatsappUrl },
+    { icon: MapPin, title: t("contact.info.address.title"), value: t("contact.info.address.value"), href: "https://www.google.com/maps/search/?api=1&query=Bursa%2C%20T%C3%BCrkiye" },
+    { icon: Clock, title: t("contact.info.hours.title"), value: t("contact.info.hours.value") },
+    { icon: Globe, title: t("contact.info.website.title"), value: t("contact.info.website.value"), href: "https://www.websitemy.com" },
+  ];
+
+  const fields: Array<{ name: keyof typeof formData; type: string; autoComplete?: string }> = [
+    { name: "name", type: "text", autoComplete: "name" },
+    { name: "email", type: "email", autoComplete: "email" },
   ];
 
   return (
-    <div className="min-h-screen py-20">
-      <div className="container mx-auto px-4 xl:px-0">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h1
-            className={`text-4xl md:text-5xl font-bold text-white mb-6 ${
-              isRTL ? "text-right" : "text-left"
-            }`}
-          >
-            {t("contact.title")}
-          </h1>
-          <p
-            className={`text-xl text-gray-400 max-w-2xl mx-auto ${
-              isRTL ? "text-right" : "text-left"
-            }`}
-          >
-            {t("contact.subtitle")}
-          </p>
-        </motion.div>
+    <div dir={i18n.dir()} className="pd relative min-h-screen overflow-x-clip pb-24">
+      <SEO title={`${t("contact.title")} - WebSiteMy`} description={t("contact.subtitle")} url="/contact" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+      <PageHero kicker={t("pages.contact.kicker")} title={<span className="pd-gradient-text">{t("contact.title")}</span>} subtitle={t("contact.subtitle")}>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 font-bold text-white shadow-[0_12px_30px_-12px_rgba(16,185,129,0.8)] transition-transform hover:-translate-y-0.5"
           >
-            <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700">
-              <h2
-                className={`text-2xl font-bold text-white mb-6 ${
-                  isRTL ? "text-right" : "text-left"
-                }`}
-              >
-                {t("contact.form.title")}
-              </h2>
+            <MessageCircle className="h-5 w-5" />
+            {t("pages.contact.whatsapp")}
+          </a>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[var(--pd-line-strong)] bg-[var(--pd-raise)] px-6 font-bold text-[var(--pd-text)] transition-colors hover:bg-[var(--pd-raise-2)]"
+          >
+            <Mail className="h-5 w-5 text-cyan-300" />
+            {t("pages.contact.email")}
+          </a>
+        </div>
+      </PageHero>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label
-                      className={`block text-sm font-medium text-gray-300 mb-2 ${
-                        isRTL ? "text-right" : "text-left"
-                      }`}
-                    >
-                      {t("contact.form.name")} {t("contact.form.required")}
-                    </label>
+      <div className={CONTAINER}>
+        <div className="mt-16 grid grid-cols-1 gap-6 md:mt-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8">
+          {/* ---------- Form ---------- */}
+          <Reveal>
+            <form onSubmit={handleSubmit} className="pd-glass flex flex-col gap-5 rounded-[2rem] p-6 md:p-9">
+              <div className="flex flex-col gap-1">
+                <Kicker>{t("pages.contact.formKicker")}</Kicker>
+                <h2 className="text-2xl font-extrabold text-[var(--pd-text)] md:text-3xl">{t("contact.form.title")}</h2>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {fields.map((field) => (
+                  <label key={field.name} htmlFor={`contact-${field.name}`} className="flex flex-col gap-2 text-sm font-medium text-[var(--pd-muted)]">
+                    {t(`contact.form.${field.name}`)} {t("contact.form.required")}
                     <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
+                      id={`contact-${field.name}`}
+                      name={field.name}
+                      type={field.type}
+                      autoComplete={field.autoComplete}
+                      dir={field.type === "email" ? "ltr" : undefined}
+                      value={formData[field.name]}
                       onChange={handleChange}
                       required
-                      className={`w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all text-white ${
-                        isRTL ? "text-right" : "text-left"
-                      }`}
-                      placeholder={t("contact.form.namePlaceholder")}
+                      className={inputClass}
+                      placeholder={t(`contact.form.${field.name}Placeholder`)}
                     />
-                  </div>
-
-                  <div>
-                    <label
-                      className={`block text-sm font-medium text-gray-300 mb-2 ${
-                        isRTL ? "text-right" : "text-left"
-                      }`}
-                    >
-                      {t("contact.form.email")} {t("contact.form.required")}
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className={`w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all text-white ${
-                        isRTL ? "text-right" : "text-left"
-                      }`}
-                      placeholder={t("contact.form.emailPlaceholder")}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    className={`block text-sm font-medium text-gray-300 mb-2 ${
-                      isRTL ? "text-right" : "text-left"
-                    }`}
-                  >
-                    {t("contact.form.subject")} {t("contact.form.required")}
                   </label>
-                  <input
-                    type="text"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className={`w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all text-white ${
-                      isRTL ? "text-right" : "text-left"
-                    }`}
-                    placeholder={t("contact.form.subjectPlaceholder")}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    className={`block text-sm font-medium text-gray-300 mb-2 ${
-                      isRTL ? "text-right" : "text-left"
-                    }`}
-                  >
-                    {t("contact.form.message")} {t("contact.form.required")}
-                  </label>
-                  <textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={6}
-                    className={`w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all text-white resize-none ${
-                      isRTL ? "text-right" : "text-left"
-                    }`}
-                    placeholder={t("contact.form.messagePlaceholder")}
-                  />
-                </div>
-
-                <motion.button
-                  type="submit"
-                  disabled={isSubmitting}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className={`w-full py-4 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-lg hover:from-cyan-600 hover:to-purple-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium text-lg flex items-center justify-center ${
-                    isRTL ? "space-x-reverse" : ""
-                  } space-x-2`}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                      <span>{t("contact.form.submitting")}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-5 h-5" />
-                      <span>{t("contact.form.submit")}</span>
-                    </>
-                  )}
-                </motion.button>
-              </form>
-            </div>
-          </motion.div>
-
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="space-y-6"
-          >
-            <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700">
-              <h2
-                className={`text-2xl font-bold text-white mb-14 ${
-                  isRTL ? "text-right" : "text-left"
-                }`}
+                ))}
+              </div>
+              <label htmlFor="contact-subject" className="flex flex-col gap-2 text-sm font-medium text-[var(--pd-muted)]">
+                {t("contact.form.subject")} {t("contact.form.required")}
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  required
+                  className={inputClass}
+                  placeholder={t("contact.form.subjectPlaceholder")}
+                />
+              </label>
+              <label htmlFor="contact-message" className="flex flex-col gap-2 text-sm font-medium text-[var(--pd-muted)]">
+                {t("contact.form.message")} {t("contact.form.required")}
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={6}
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  className={`${inputClass} resize-none`}
+                  placeholder={t("contact.form.messagePlaceholder")}
+                />
+              </label>
+              <p className="text-sm leading-relaxed text-[var(--pd-muted)]">{t("contact.form.emailDraftNotice")}</p>
+              <button
+                type="submit"
+                className="group relative inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 text-[17px] font-bold text-white shadow-[0_14px_36px_-12px_rgba(34,211,238,0.7)] transition-transform hover:-translate-y-0.5"
               >
-                {t("contact.info.title")}
-              </h2>
+                <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <Send className="relative h-5 w-5 rtl:-scale-x-100" />
+                <span className="relative">{t("contact.form.openEmail")}</span>
+              </button>
+            </form>
+          </Reveal>
 
-              <div className="space-y-[50px]">
-                {contactInfo.map((item, index) => {
+          {/* ---------- Contact details ---------- */}
+          <Reveal delay={0.08}>
+            <div className="flex h-full flex-col rounded-[2rem] border border-[var(--pd-line)] bg-[var(--pd-raise)] p-6 md:p-9">
+              <Kicker>{t("pages.contact.infoKicker")}</Kicker>
+              <h2 className="mb-6 text-2xl font-extrabold text-[var(--pd-text)] md:text-3xl">{t("contact.info.title")}</h2>
+              <ul className="flex flex-col">
+                {info.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
-                      className={`flex items-start gap-4 group ${
-                        isRTL ? "flex-row" : "flex-row"
-                      }`}
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div className={isRTL ? "text-right" : "text-left"}>
-                        <h3 className="font-semibold text-white mb-1">
-                          {item.title}
-                        </h3>
-                        {item.link ? (
+                    <li key={item.title} className="flex items-center gap-4 border-t border-[var(--pd-line)] py-4 first:border-t-0">
+                      <Icon className="h-5 w-5 shrink-0 text-cyan-300" />
+                      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="text-xs text-[var(--pd-muted)]">{item.title}</span>
+                        {item.href ? (
                           <a
-                            href={item.link}
-                            target="_blank"
+                            href={item.href}
+                            target={item.href.startsWith("http") ? "_blank" : undefined}
                             rel="noopener noreferrer"
-                            className="text-gray-400 hover:text-cyan-400 transition-colors"
+                            dir={/^[+\w]/.test(item.value) && !/[؀-ۿ]/.test(item.value) ? "ltr" : undefined}
+                            className="break-all font-semibold text-[var(--pd-text)] transition-colors hover:text-cyan-300 rtl:text-right"
                           >
-                            {item.info}
+                            {item.value}
                           </a>
                         ) : (
-                          <p className="text-gray-400">{item.info}</p>
+                          <span className="font-semibold text-[var(--pd-text)]">{item.value}</span>
                         )}
                       </div>
-                    </motion.div>
+                      {item.copyValue && (
+                        <button
+                          type="button"
+                          onClick={() => copy(item.copyValue!)}
+                          aria-label={t("pages.contact.copy")}
+                          className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors ${
+                            copied === item.copyValue
+                              ? "border-emerald-400/50 text-emerald-300"
+                              : "border-[var(--pd-line-strong)] text-[var(--pd-muted)] hover:border-cyan-400/50 hover:text-cyan-300"
+                          }`}
+                        >
+                          {copied === item.copyValue ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                          {copied === item.copyValue ? t("pages.contact.copied") : t("pages.contact.copy")}
+                        </button>
+                      )}
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
 
-        {/* FAQ Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-20"
-        >
-          <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700">
-            <h2 className="text-2xl font-bold text-white mb-6 text-center">
-              {t("contact.faq.title")}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className={isRTL ? "text-right" : "text-left"}>
-                <h3 className="font-semibold text-white mb-2">
-                  {t("contact.faq.q1.question")}
-                </h3>
-                <p className="text-gray-400">{t("contact.faq.q1.answer")}</p>
-              </div>
-              <div className={isRTL ? "text-right" : "text-left"}>
-                <h3 className="font-semibold text-white mb-2">
-                  {t("contact.faq.q2.question")}
-                </h3>
-                <p className="text-gray-400">{t("contact.faq.q2.answer")}</p>
-              </div>
-              <div className={isRTL ? "text-right" : "text-left"}>
-                <h3 className="font-semibold text-white mb-2">
-                  {t("contact.faq.q3.question")}
-                </h3>
-                <p className="text-gray-400">{t("contact.faq.q3.answer")}</p>
-              </div>
-              <div className={isRTL ? "text-right" : "text-left"}>
-                <h3 className="font-semibold text-white mb-2">
-                  {t("contact.faq.q4.question")}
-                </h3>
-                <p className="text-gray-400">{t("contact.faq.q4.answer")}</p>
-              </div>
-            </div>
+        {/* ---------- Short answers ---------- */}
+        <section className="pd-band pd-band--lines mt-24 py-20 md:mt-32 md:py-28">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+            <Reveal>
+              <Kicker>{t("pages.contact.faqKicker")}</Kicker>
+              <h2 className="text-[clamp(1.75rem,3vw,2.6rem)] font-extrabold leading-[1.25] text-[var(--pd-text)]">{t("contact.faq.title")}</h2>
+            </Reveal>
+            <ol className="border-b border-[var(--pd-line)]">
+              {[1, 2, 3, 4].map((n, i) => {
+                const isOpen = openFaq === i;
+                return (
+                  <Reveal as="li" key={n} delay={i * 0.05} className="group border-t border-[var(--pd-line)]">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : i)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center gap-5 py-6 text-start md:gap-7"
+                    >
+                      <span className={`pd-num w-12 shrink-0 text-[2.2rem] ${isOpen ? "is-active" : ""}`} aria-hidden="true">
+                        {pad2(i + 1)}
+                      </span>
+                      <span className="flex-1 text-lg font-bold leading-snug text-[var(--pd-text)]">{t(`contact.faq.q${n}.question`)}</span>
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                          isOpen ? "rotate-45 border-cyan-300 text-cyan-300" : "border-[var(--pd-line-strong)] text-[var(--pd-muted)]"
+                        }`}
+                      >
+                        <Plus className="h-5 w-5" />
+                      </span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.45, ease: EASE }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pb-7 text-[16px] leading-[1.9] text-[var(--pd-muted)] md:ps-[4.75rem]">{t(`contact.faq.q${n}.answer`)}</p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </Reveal>
+                );
+              })}
+            </ol>
           </div>
-        </motion.div>
+        </section>
       </div>
     </div>
   );

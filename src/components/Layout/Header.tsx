@@ -86,7 +86,9 @@ const Header = () => {
                   <img
                     src="/images/logo.png"
                     alt="شعار موقع WebSiteMy لتطوير المواقع الإلكترونية"
-                    className="w-36"
+                    className="w-36 h-auto"
+                    width="144"
+                    height="52"
                   />
                 </Link>
               </div>
@@ -187,7 +189,9 @@ const Header = () => {
                   <img
                     src="/images/logo.png"
                     alt="WebSiteMy Logo - Web Development"
-                    className="w-36"
+                    className="w-36 h-auto"
+                    width="144"
+                    height="52"
                   />
                 </Link>
                 <LanguageSwitcher />
@@ -284,6 +288,8 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? (isRTL ? "إغلاق القائمة الرئيسية" : "Close main menu") : (isRTL ? "فتح القائمة الرئيسية" : "Open main menu")}
+            aria-expanded={isMenuOpen}
             className="md:hidden p-2 rounded-lg bg-gray-800/50 border border-gray-700 hover:border-cyan-500/50 transition-all"
           >
             {isMenuOpen ? (

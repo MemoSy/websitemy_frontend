@@ -29,70 +29,32 @@ export const getCurrentProjectsData = (): CurrentProject[] => {
 
   return [
     {
-      id: "economics-lessons",
-      shortTitle: t("currentProjects.projects.economicsLessons.shortTitle"),
-      name: t("currentProjects.projects.economicsLessons.name"),
-      status: t("currentProjects.projects.economicsLessons.status"),
-      progress: 60,
-      startDate: "15 نيسان 2026",
-      expectedDuration: " شهرين",
-      tagline: t("currentProjects.projects.economicsLessons.tagline"),
+      // Voice-controlled CNC add-on for Blender. Started 28 Oct 2026, planned for two months.
+      id: "cnc-voice-control",
+      shortTitle: t("currentProjects.projects.cncVoice.shortTitle"),
+      name: t("currentProjects.projects.cncVoice.name"),
+      status: t("currentProjects.projects.cncVoice.status"),
+      progress: 50,
+      startDate: "28 تشرين الأول 2026",
+      expectedDuration: t("currentProjects.projects.cncVoice.expectedDuration"),
+      tagline: t("currentProjects.projects.cncVoice.tagline"),
       technologies: [
-        {
-          name: "Next.js",
-          color: "from-black to-gray-800",
-          icon: "▲",
-          border: "border-gray-700",
-        },
-        {
-          name: "React",
-          color: "from-blue-400/20 to-blue-600/20",
-          icon: "⚛️",
-          border: "border-blue-400/30",
-        },
-        {
-          name: "Tailwind CSS",
-          color: "from-cyan-400/20 to-cyan-600/20",
-          icon: "🎨",
-          border: "border-cyan-400/30",
-        },
-        {
-          name: "MongoDB",
-          color: "from-green-500/20 to-emerald-700/20",
-          icon: "💚",
-          border: "border-green-400/30",
-        },
+        { name: "Blender", color: "from-orange-500/20 to-amber-600/20", icon: "", border: "border-orange-400/30" },
+        { name: "Python", color: "from-blue-500/20 to-yellow-500/20", icon: "", border: "border-blue-400/30" },
       ],
-      features: [
-        {
-          title: t("currentProjects.projects.economicsLessons.features.feature1.title"),
-          desc: t("currentProjects.projects.economicsLessons.features.feature1.desc"),
-          icon: "⭐",
-        },
-        {
-          title: t("currentProjects.projects.economicsLessons.features.feature2.title"),
-          desc: t("currentProjects.projects.economicsLessons.features.feature2.desc"),
-          icon: "🔑",
-        },
-        {
-          title: t("currentProjects.projects.economicsLessons.features.feature3.title"),
-          desc: t("currentProjects.projects.economicsLessons.features.feature3.desc"),
-          icon: "📈",
-        },
-        {
-          title: t("currentProjects.projects.economicsLessons.features.feature4.title"),
-          desc: t("currentProjects.projects.economicsLessons.features.feature4.desc"),
-          icon: "🎬",
-        },
-      ],
+      features: [1, 2, 3].map((n) => ({
+        title: t(`currentProjects.projects.cncVoice.features.feature${n}.title`),
+        desc: t(`currentProjects.projects.cncVoice.features.feature${n}.desc`),
+        icon: "",
+      })),
     },
     {
       id: "dokan-platform",
       shortTitle: t("currentProjects.projects.dokan.shortTitle"),
       name: t("currentProjects.projects.dokan.name"),
       status: t("currentProjects.projects.dokan.status"),
-      progress: 80,
-      startDate: "1 أيار 2026",
+      progress: 90,
+      startDate: "13 أيلول 2026",
       expectedDuration: t("currentProjects.projects.dokan.expectedDuration"),
       tagline: t("currentProjects.projects.dokan.tagline"),
       technologies: [
@@ -148,6 +110,28 @@ export const getCurrentProjectsData = (): CurrentProject[] => {
           icon: "📊",
         },
       ],
+    },
+    {
+      // Consulting website for Emad Abu Saleh. Started 7 Nov 2026.
+      id: "emad-consulting",
+      shortTitle: t("currentProjects.projects.emadConsulting.shortTitle"),
+      name: t("currentProjects.projects.emadConsulting.name"),
+      status: t("currentProjects.projects.emadConsulting.status"),
+      progress: 30,
+      startDate: "7 تشرين الثاني 2026",
+      expectedDuration: t("currentProjects.projects.emadConsulting.expectedDuration"),
+      tagline: t("currentProjects.projects.emadConsulting.tagline"),
+      technologies: [
+        { name: "Next.js 15 & React 19", color: "from-black to-gray-800", icon: "", border: "border-gray-700" },
+        { name: "Tailwind CSS 4", color: "from-cyan-400/20 to-cyan-600/20", icon: "", border: "border-cyan-400/30" },
+        { name: "next-intl", color: "from-blue-500/20 to-indigo-600/20", icon: "", border: "border-blue-400/30" },
+        { name: "Motion & Lenis", color: "from-purple-500/20 to-pink-600/20", icon: "", border: "border-purple-400/30" },
+      ],
+      features: [1, 2, 3, 4].map((n) => ({
+        title: t(`currentProjects.projects.emadConsulting.features.feature${n}.title`),
+        desc: t(`currentProjects.projects.emadConsulting.features.feature${n}.desc`),
+        icon: "",
+      })),
     },
   ];
 };

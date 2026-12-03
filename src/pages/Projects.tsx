@@ -1,224 +1,200 @@
-import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Search, Grid, List } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
-import { projects, getServiceCategories } from '../data/projects';
-import ProjectCard from '../components/UI/ProjectCard';
-import SEO from '../components/SEO/SEO';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { Search, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { getProjects, getServiceCategories } from "../data/projects";
+import SEO from "../components/SEO/SEO";
+import ProjectTile from "../components/design/ProjectTile";
+import { CONTAINER, ContactCta, PageHero, useHeaderHeight } from "../components/design/PageShell";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const normalizeSearch = (value: string) =>
+  value
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ـ/g, "")
+    .toLowerCase()
+    .trim();
+
+/** Portfolio page: category pills and search in a sticky bar, then the project grid. */
 const Projects = () => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.dir() === 'rtl';
-  
-  const [searchParams] = useSearchParams();
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [filteredProjects, setFilteredProjects] = useState(projects);
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [serviceCategories, setServiceCategories] = useState(getServiceCategories());
+  const isRTL = i18n.dir() === "rtl";
+  const reduce = useReducedMotion();
+  const headerHeight = useHeaderHeight();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>(searchParams.get("category") || "all");
+  const stripRef = useRef<HTMLDivElement>(null);
 
-  // تحديث التصنيفات عند تغيير اللغة
-  useEffect(() => {
-    setServiceCategories(getServiceCategories());
-  }, [i18n.language]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const allProjects = useMemo(() => getProjects(), [i18n.language]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const categories = useMemo(() => getServiceCategories(), [i18n.language]);
 
   useEffect(() => {
-    const category = searchParams.get('category');
-    if (category) {
-      setSelectedCategory(category);
-    }
+    const category = searchParams.get("category");
+    if (category) setSelectedCategory(category);
   }, [searchParams]);
 
-  useEffect(() => {
-    let filtered = projects;
-
-    // Filter by category
-    if (selectedCategory !== 'all') {
-      filtered = filtered.filter(project => project.category === selectedCategory);
-    }
-
-    // Filter by search term
-    if (searchTerm) {
-      filtered = filtered.filter(project =>
-        project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        project.technologies.some(tech => 
-          tech.toLowerCase().includes(searchTerm.toLowerCase())
-        )
+  const filtered = useMemo(() => {
+    let list = allProjects;
+    if (selectedCategory !== "all") list = list.filter((p) => p.category === selectedCategory);
+    const query = normalizeSearch(searchTerm);
+    if (query) {
+      list = list.filter((p) =>
+        normalizeSearch([p.title, p.description, p.id, p.liveUrl || "", ...p.technologies].join(" ")).includes(query)
       );
     }
+    return list;
+  }, [allProjects, selectedCategory, searchTerm]);
 
-    setFilteredProjects(filtered);
-  }, [selectedCategory, searchTerm]);
+  const selectedInfo = categories.find((c) => c.id === selectedCategory);
 
-  const selectedCategoryInfo = serviceCategories.find(cat => cat.id === selectedCategory);
+  const selectCategory = (id: string, button: HTMLButtonElement) => {
+    setSelectedCategory(id);
+    setSearchParams(id === "all" ? {} : { category: id }, { replace: true });
+    const strip = stripRef.current;
+    if (!strip) return;
+    const s = strip.getBoundingClientRect();
+    const c = button.getBoundingClientRect();
+    if (c.left < s.left || c.right > s.right) {
+      strip.scrollBy({ left: c.left + c.width / 2 - (s.left + s.width / 2), behavior: "smooth" });
+    }
+  };
+
+  const pills = [{ id: "all", title: t("projects.allProjects"), count: allProjects.length }].concat(
+    categories.map((c) => ({ id: c.id, title: c.title, count: c.projects.length }))
+  );
 
   return (
-    <div className="min-h-screen pt-28 md:pt-32 pb-20">
-      <SEO 
-        title={t('projects.seo.title')}
-        description={t('projects.seo.description')}
-        keywords={t('projects.seo.keywords')}
-        url="/projects"
+    <div dir={i18n.dir()} className="pd relative min-h-screen overflow-x-clip pb-24">
+      <SEO title={t("projects.seo.title")} description={t("projects.seo.description")} keywords={t("projects.seo.keywords")} url="/projects" />
+
+      <PageHero
+        kicker={t("projectTabs.totalBadge", { count: allProjects.length })}
+        title={<span className="pd-gradient-text">{t("projects.title")}</span>}
+        subtitle={t("projects.subtitle")}
       />
-      <div className="mx-auto w-full max-w-[1400px] px-4 xl:px-0">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12"
-        >
-          {selectedCategory !== 'all' && selectedCategoryInfo ? (
-            <div className="mb-8">
- 
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                {selectedCategoryInfo.title}
-              </h1>
-              <p className="text-xl text-cyan-300 mb-4">{selectedCategoryInfo.subtitle}</p>
-              <p className="text-gray-400 max-w-2xl mx-auto">
-                {selectedCategoryInfo.description}
-              </p>
-            </div>
-          ) : (
-            <>
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 text-center">
-                {t('projects.title')}
-              </h1>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto text-center">
-                {t('projects.subtitle')}
-              </p>
-            </>
-          )}
-        </motion.div>
 
-        {/* Category Tabs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-8"
-        >
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
-            <button
-              onClick={() => setSelectedCategory('all')}
-              className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
-                selectedCategory === 'all'
-                  ? 'text-white bg-gradient-to-r from-cyan-500 to-purple-500'
-                  : 'text-gray-400 bg-gray-800/50 border border-gray-700 hover:text-cyan-300 hover:border-cyan-500/50'
-              }`}
-            >
-              {t('projects.allProjects')}
-            </button>
-            {serviceCategories.map((category) => (
+      {/* Sticky filter bar */}
+      <div className="sticky z-30 mt-12 border-y border-[var(--pd-line)] bg-[#0E1526]/85 backdrop-blur-xl md:mt-16" style={{ top: headerHeight }}>
+        <div className={`${CONTAINER} flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between`}>
+          <LayoutGroup id="projects-filter">
+            <div ref={stripRef} role="tablist" className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:px-0">
+              {pills.map((pill) => {
+                const isActive = selectedCategory === pill.id;
+                return (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={(e) => selectCategory(pill.id, e.currentTarget)}
+                    className={`relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                      isActive ? "text-white" : "text-[var(--pd-muted)] hover:text-[var(--pd-text)]"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="projects-pill"
+                        className="absolute inset-0 rounded-full border border-cyan-400/35 bg-gradient-to-r from-cyan-500/25 to-violet-500/25"
+                        transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                      />
+                    )}
+                    <span className="relative whitespace-nowrap">{pill.title}</span>
+                    <span className="relative font-[Inter] text-xs font-bold text-cyan-300/90">{pill.count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
+
+          <label className="relative block w-full lg:w-80">
+            <span className="sr-only">{t("projects.searchPlaceholder")}</span>
+            <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--pd-muted)]" />
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder={t("projects.searchPlaceholder")}
+              className="h-11 w-full rounded-full border border-[var(--pd-line-strong)] bg-white/[0.04] pe-10 ps-11 text-[15px] text-[var(--pd-text)] placeholder:text-[var(--pd-subtle)] transition-colors focus:border-cyan-400/60 focus:bg-white/[0.06] focus:shadow-none"
+            />
+            {searchTerm && (
               <button
-                key={category.id}
-                onClick={() => setSelectedCategory(category.id)}
-                className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 flex items-center ${isRTL ? 'space-x-reverse' : ''} space-x-2 ${
-                  selectedCategory === category.id
-                    ? 'text-white bg-gradient-to-r from-cyan-500 to-purple-500'
-                    : 'text-gray-400 bg-gray-800/50 border border-gray-700 hover:text-cyan-300 hover:border-cyan-500/50'
-                }`}
+                type="button"
+                onClick={() => setSearchTerm("")}
+                aria-label="×"
+                className="absolute end-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[var(--pd-muted)] hover:bg-white/10 hover:text-[var(--pd-text)]"
               >
-                <span>{category.icon}</span>
-                <span>{category.title}</span>
+                <X className="h-4 w-4" />
               </button>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-12"
-        >
-          <div className="flex flex-col lg:flex-row gap-6 items-center justify-between">
-            {/* Search */}
-            <div className="relative flex-1 max-w-md">
-              <Search className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400`} />
-              <input
-                type="text"
-                placeholder={t('projects.searchPlaceholder')}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className={`w-full ${isRTL ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all text-white ${isRTL ? 'text-right' : 'text-left'}`}
-              />
-            </div>
-
-            {/* View Mode Toggle */}
-            <div className={`flex items-center ${isRTL ? 'space-x-reverse' : ''} space-x-4`}>
-              <div className="flex items-center bg-gray-800 rounded-lg p-1">
-                <button
-                  onClick={() => setViewMode('grid')}
-                  className={`p-2 rounded-md transition-all ${
-                    viewMode === 'grid'
-                      ? 'bg-cyan-500 text-white'
-                      : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  <Grid className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setViewMode('list')}
-                  className={`p-2 rounded-md transition-all ${
-                    viewMode === 'list'
-                      ? 'bg-cyan-500 text-white'
-                      : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  <List className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Projects Grid */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          {filteredProjects.length === 0 ? (
-            <div className="text-center py-20">
-              <p className="text-xl text-gray-400 text-center">
-                {t('projects.noResults')}
-              </p>
-            </div>
-          ) : (
-            <div className={`grid gap-8 ${
-              viewMode === 'grid' 
-                ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' 
-                : 'grid-cols-1 lg:grid-cols-2'
-            }`}>
-              {filteredProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  index={index}
-                />
-              ))}
-            </div>
-          )}
-        </motion.div>
-
-        {/* Results Count */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="text-center mt-12"
-        >
-          <p className="text-gray-400 text-center">
-            {t('projects.showing')} {filteredProjects.length} {t('projects.of')} {projects.length} {t('projects.project')}
-            {selectedCategory !== 'all' && selectedCategoryInfo && (
-              <span className="text-cyan-400"> {t('projects.inCategory')} {selectedCategoryInfo.title}</span>
             )}
-          </p>
-        </motion.div>
+          </label>
+        </div>
+      </div>
+
+      <div className={CONTAINER}>
+        {/* Selected category intro */}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={selectedCategory}
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="flex flex-col gap-2 pb-8 pt-12 md:pt-16"
+          >
+            <h2 className="text-2xl font-extrabold text-[var(--pd-text)] md:text-3xl">
+              {selectedInfo ? selectedInfo.title : t("projects.allProjects")}
+            </h2>
+            <p className="max-w-[62ch] leading-[1.85] text-[var(--pd-muted)]">
+              {selectedInfo ? selectedInfo.description : t("projects.subtitle")}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+
+        {filtered.length === 0 ? (
+          <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-[var(--pd-line-strong)] bg-[var(--pd-raise)] px-6 py-16 text-center">
+            <Search className="h-8 w-8 text-[var(--pd-subtle)]" />
+            <p className="text-lg text-[var(--pd-muted)]">{t("projects.noResults")}</p>
+          </div>
+        ) : (
+          <motion.div layout={!reduce} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence initial={false}>
+              {filtered.map((project, i) => (
+                <motion.div
+                  key={project.id}
+                  layout={!reduce}
+                  className="h-full"
+                  initial={reduce ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.45, delay: Math.min(i, 8) * 0.04, ease: EASE }}
+                >
+                  <ProjectTile project={project} isRTL={isRTL} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
+
+        <p className="mt-10 text-center text-sm text-[var(--pd-muted)]">
+          {t("projects.showing")} <span className="font-[Inter] font-bold text-[var(--pd-text)]">{filtered.length}</span> {t("projects.of")}{" "}
+          <span className="font-[Inter] font-bold text-[var(--pd-text)]">{allProjects.length}</span> {t("projects.project")}
+          {selectedInfo && (
+            <span className="text-cyan-300">
+              {" "}
+              {t("projects.inCategory")} {selectedInfo.title}
+            </span>
+          )}
+        </p>
+
+        <ContactCta />
       </div>
     </div>
   );

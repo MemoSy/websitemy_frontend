@@ -1,104 +1,52 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Home, Search, ArrowRight } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import SEO from '../components/SEO/SEO';
+import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Home, Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import SEO from "../components/SEO/SEO";
+import { HeroAmbient } from "../components/design/PageShell";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** 404 page in the shared style: a large outlined number and two ways back. */
 const NotFound = () => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.dir() === 'rtl';
-  
+  const isRTL = i18n.dir() === "rtl";
+  const reduce = useReducedMotion();
+  const Arrow = isRTL ? ArrowLeft : ArrowRight;
+
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <SEO 
-        title={t('notFound.seo.title')}
-        description={t('notFound.seo.description')}
-        noIndex={true}
-        url="/404"
-      />
-      
-      <div className="text-center px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          {/* 404 Number */}
-          <motion.h1 
-            className="text-8xl md:text-9xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-purple-500 mb-4"
-            animate={{ 
-              backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-            }}
-            transition={{ 
-              duration: 3,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-            style={{
-              backgroundSize: "200% 200%"
-            }}
+    <div dir={i18n.dir()} className="pd relative flex min-h-screen items-center overflow-x-clip pb-20 pt-32">
+      <SEO title={t("notFound.seo.title")} description={t("notFound.seo.description")} noIndex={true} url="/404" />
+      <HeroAmbient />
+      <motion.div
+        className="relative mx-auto flex w-full max-w-2xl flex-col items-center px-4 text-center"
+        initial={reduce ? false : { opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: EASE }}
+      >
+        <span className="pd-num is-active text-[clamp(7rem,22vw,12rem)]" aria-hidden="true">
+          404
+        </span>
+        <h1 className="mt-4 text-[clamp(1.75rem,3.4vw,2.6rem)] font-extrabold text-[var(--pd-text)]">{t("notFound.heading")}</h1>
+        <p className="mt-4 max-w-[46ch] text-lg leading-[1.9] text-[var(--pd-muted)]">{t("notFound.message")}</p>
+        <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+          <Link
+            to="/"
+            className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 px-6 font-bold text-white shadow-[0_12px_30px_-12px_rgba(34,211,238,0.8)] transition-transform hover:-translate-y-0.5"
           >
-            404
-          </motion.h1>
-          
-          {/* Message */}
-          <h2 className={`text-2xl md:text-3xl font-bold text-white mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>
-            {t('notFound.heading')}
-          </h2>
-          <p className={`text-gray-400 mb-8 max-w-md mx-auto ${isRTL ? 'text-right' : 'text-left'}`}>
-            {t('notFound.message')}
-          </p>
-          
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link
-              to="/"
-              className={`group flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''} px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-xl hover:from-cyan-600 hover:to-purple-600 transition-all transform hover:scale-105`}
-            >
-              <Home className="w-5 h-5" />
-              <span>{t('notFound.backToHome')}</span>
-              <ArrowRight className={`w-4 h-4 ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'} transition-transform`} />
-            </Link>
-            
-            <Link
-              to="/projects"
-              className={`group flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''} px-6 py-3 border-2 border-cyan-500 text-cyan-400 rounded-xl hover:bg-cyan-500 hover:text-white transition-all transform hover:scale-105`}
-            >
-              <Search className="w-5 h-5" />
-              <span>{t('notFound.browseProjects')}</span>
-            </Link>
-          </div>
-          
-          {/* Animated Background Elements */}
-          <div className="absolute inset-0 pointer-events-none">
-            <motion.div
-              className="absolute top-20 left-10 w-16 h-16 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-full blur-xl"
-              animate={{
-                y: [0, -20, 0],
-                x: [0, 10, 0],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
-            <motion.div
-              className="absolute bottom-20 right-10 w-24 h-24 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-full blur-xl"
-              animate={{
-                y: [0, 20, 0],
-                x: [0, -10, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
-          </div>
-        </motion.div>
-      </div>
+            <Home className="h-5 w-5" />
+            {t("notFound.backToHome")}
+            <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+          </Link>
+          <Link
+            to="/projects"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[var(--pd-line-strong)] bg-[var(--pd-raise)] px-6 font-bold text-[var(--pd-text)] transition-colors hover:bg-[var(--pd-raise-2)]"
+          >
+            <Search className="h-5 w-5 text-cyan-300" />
+            {t("notFound.browseProjects")}
+          </Link>
+        </div>
+      </motion.div>
     </div>
   );
 };

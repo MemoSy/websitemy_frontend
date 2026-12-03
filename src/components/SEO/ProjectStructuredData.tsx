@@ -17,8 +17,8 @@ const ProjectStructuredData: React.FC<ProjectStructuredDataProps> = ({
     "@type": "SoftwareApplication",
     "name": project.title,
     "description": project.fullDescription,
-    "applicationCategory": "Web Application",
-    "operatingSystem": "Web Browser",
+    "applicationCategory": project.applicationCategory || "Web Application",
+    "operatingSystem": project.operatingSystem || "Web Browser",
     "author": {
       "@type": "Organization",
       "name": "WebSiteMy",
@@ -36,11 +36,8 @@ const ProjectStructuredData: React.FC<ProjectStructuredDataProps> = ({
     "programmingLanguage": project.technologies,
     "category": project.category,
     "image": project.image,
-    "url": project.liveUrl,
+    "url": project.liveUrlIsPlaceholder ? `https://www.websitemy.com/project/${project.id}` : project.liveUrl,
     "codeRepository": project.githubUrl,
-    "dateCreated": "2024-01-01",
-    "dateModified": "2024-01-20",
-    "version": "1.0",
     "aggregateRating": reviewCount > 0 ? {
       "@type": "AggregateRating",
       "ratingValue": averageRating,
@@ -48,7 +45,7 @@ const ProjectStructuredData: React.FC<ProjectStructuredDataProps> = ({
       "bestRating": 5,
       "worstRating": 1
     } : undefined,
-    "offers": {
+    "offers": project.aiData?.price ? {
       "@type": "Offer",
       "availability": "https://schema.org/InStock",
       "category": "Web Development Service",
@@ -58,7 +55,7 @@ const ProjectStructuredData: React.FC<ProjectStructuredDataProps> = ({
         "@type": "Organization",
         "name": "WebSiteMy"
       }
-    },
+    } : undefined,
     "features": project.features,
     "keywords": [
       project.title,

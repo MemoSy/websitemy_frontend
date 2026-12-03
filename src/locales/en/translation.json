@@ -1,4 +1,190 @@
 {
+  "pages": {
+    "maya": {"title":"Ask Maya","subtitle":"Your AI assistant, online now","aria":"Open a chat with Maya, the WebSiteMy AI assistant"},
+    "footer": {"backToTop":"Back to top"},
+    "cta": {
+      "text": "We design and build websites, stores and apps from idea to launch. Tell us about yours."
+    },
+    "about": {
+      "kicker": "Get to know us",
+      "valuesKicker": "What sets us apart",
+      "teamKicker": "The team"
+    },
+    "contact": {
+      "kicker": "We'd love to hear from you",
+      "whatsapp": "Chat on WhatsApp",
+      "whatsappMessage": "Hello, I'd like to ask about a project.",
+      "whatsappLabel": "WhatsApp",
+      "email": "Email us",
+      "formKicker": "Send a message",
+      "infoKicker": "Ways to reach us",
+      "faqKicker": "Quick answers",
+      "copy": "Copy",
+      "copied": "Copied"
+    }
+  },
+  "home": {
+    "swipeHint": "Swipe to see more"
+  },
+  "silaApp": {
+    "title": "Sila — Your PC on Your Phone",
+    "description": "A WebSiteMy-owned product that streams a Windows PC to an Android phone or another PC, with audio, remote control, and two-way file transfers. Currently in a trial phase, with subscriptions planned for the future.",
+    "fullDescription": "Sila is a remote streaming and control system developed by the WebSiteMy team. It connects a Windows PC to an Android phone or another Windows PC over a home network or the internet. The system consists of Sila Host on the main PC, Sila for Android, and Sila Remote PC on a second computer. Pairing starts with a QR scan and device approval, without creating an account or manually configuring a router. Sila supports HEVC screen streaming and audio, touch and keyboard input, controller support, and two-way file transfers during streaming. Users can share a single application or use a virtual display suited to a phone, with device-specific permissions and encrypted connections. It requires Windows 10 or 11, a GPU with HEVC encoding support, and Android 8 or later. There is currently no iPhone app. Streaming quality and latency depend on the hardware and network, and some games with strict anti-cheat systems may restrict simulated input. Sila is our own product and is not for sale. It is currently in a trial phase with ongoing development; future subscription prices have not been announced. The temporary button links to our company website until Sila has its own domain.",
+    "status": "Available in a trial phase — ongoing development",
+    "delivery": "A product developed and owned by WebSiteMy — not for sale",
+    "linkLabel": "Company site — Sila link coming soon",
+    "imageAlt": "Temporary Sila illustration showing PC-to-phone streaming, not an application screenshot",
+    "objectives": {
+      "objective1": "Enable access to a Windows PC from a phone or another computer at home or away.",
+      "objective2": "Combine streaming, remote control, gaming, and file transfers with simple pairing.",
+      "objective3": "Let the PC owner control approved devices, permissions, and shared content."
+    },
+    "challenges": {
+      "challenge1": "Develop a low-latency streaming engine using GPU-based HEVC encoding.",
+      "challenge2": "Handle packet loss, varying Wi-Fi quality, and connections outside the home.",
+      "challenge3": "Coordinate touch, keyboard, and virtual Xbox controller input between Android and Windows.",
+      "challenge4": "Combine simple pairing with device approval, connection PINs, permissions, and encryption."
+    },
+    "features": {
+      "feature1": "A system comprising Sila Host, Sila for Android, and Sila Remote PC.",
+      "feature2": "QR pairing without an account or manual router setup, subject to PC owner approval.",
+      "feature3": "PC screen and audio streaming over a home network or the internet.",
+      "feature4": "Streaming support up to 1080p at 60 fps, depending on the hardware and network.",
+      "feature5": "Touch input, phone keyboard typing, a virtual Xbox controller, and customizable buttons.",
+      "feature6": "Two-way file transfers and browsing of folders permitted by the owner.",
+      "feature7": "Single-application sharing or a virtual display suited to the phone's dimensions.",
+      "feature8": "Encrypted connections, device approval, a four-digit connection PIN, and individual permissions.",
+      "feature9": "Windows 10 and 11 and Android 8 or later; no iPhone app is currently available."
+    }
+  },
+  "siteAudit": { "closeCalculator": "Close project cost calculator" },
+  "numouPlatform": {
+    "facts": {
+      "gradesLabel": "Audience",
+      "grades": "Grades 1–3",
+      "languagesLabel": "Languages",
+      "languages": "Arabic · Turkish",
+      "platformLabel": "Platform",
+      "platform": "Web + PWA"
+    },
+    "highlights": {
+      "idea": "Children attend Turkish schools, and Arabic-speaking families need a way to support them in Turkish, math, and English.",
+      "built": "One platform for teachers, students, and families: audio and visual activities, answer review, and private reports.",
+      "result": "Completed and live in one and a half months, installable on phones as an app, with ongoing improvements."
+    },
+    "featureGroups": {
+      "teacher": {
+        "title": "Teacher",
+        "items": [
+          {
+            "title": "Classes and accounts",
+            "text": "Classes, student accounts, and access from one dashboard."
+          },
+          {
+            "title": "Ready-to-publish activities",
+            "text": "Create and preview practice and activities before publishing."
+          },
+          {
+            "title": "Review and tracking",
+            "text": "Review answers and follow each student's results and progress."
+          },
+          {
+            "title": "Private messages",
+            "text": "Message students with text, images, and voice."
+          }
+        ]
+      },
+      "student": {
+        "title": "Student",
+        "items": [
+          {
+            "title": "Varied activities",
+            "text": "Selection, matching, listening, words, stories, and voice answers."
+          },
+          {
+            "title": "Arabic or Turkish",
+            "text": "Children pick their language and the layout switches between RTL and LTR."
+          },
+          {
+            "title": "Points and a garden",
+            "text": "A visual garden that encourages children to keep learning."
+          },
+          {
+            "title": "Works like an app",
+            "text": "Installable on the phone from the browser."
+          }
+        ]
+      },
+      "family": {
+        "title": "Family",
+        "items": [
+          {
+            "title": "Private reports",
+            "text": "Progress reports that can be shared with the family."
+          },
+          {
+            "title": "Video content",
+            "text": "Video lessons children can follow at home."
+          }
+        ]
+      }
+    },
+    "challengeDetails": [
+      {
+        "title": "Two languages, two directions",
+        "problem": "The student area runs in Arabic and Turkish, which read in opposite directions.",
+        "solution": "Choosing a language switches the whole layout between RTL and LTR automatically."
+      },
+      {
+        "title": "Private messages and media",
+        "problem": "Messages, images, and voice notes between teacher and student are private.",
+        "solution": "Separate permissions per role, with private media available only to its owners."
+      },
+      {
+        "title": "Storing images, audio, and video",
+        "problem": "Lots of media files that standard hosting storage doesn't suit.",
+        "solution": "Media stored on Cloudinary to fit the hosting environment."
+      },
+      {
+        "title": "Small screens, unstable connections",
+        "problem": "Children mostly use phones, and the connection can drop.",
+        "solution": "An installable web app with an explanatory page when the connection is lost."
+      }
+    ],
+    "title": "نُمو — Interactive Learning Platform for Children",
+    "description": "A learning platform for grades one to three following the Turkish curriculum, combining visual and audio activities, teacher progress tracking, an Arabic and Turkish student interface, and a points-and-garden experience.",
+    "fullDescription": "نُمو is an interactive learning platform for children in grades one to three, designed to support Arabic-speaking families whose children attend Turkish schools. It covers Turkish, mathematics, and English, bringing visual and audio learning content together with teacher guidance. Teachers manage classes and student accounts, prepare assignments and practice, publish matching, listening, word, and story activities, review responses, and follow progress. Children sign in with teacher-provided accounts and choose Arabic or Turkish in the student area, with points and a visual garden supporting engagement. The platform also includes private text, image, and voice messaging, video content, and private reports that can be shared with families. WebSiteMy completed the full design and development in one and a half months. The project is complete and live, with ongoing improvements. Students can install the web app in supported browsers, with an explanatory page when the connection is unavailable.",
+    "duration": "1.5 months",
+    "status": "Completed and live — ongoing improvements",
+    "delivery": "Fully designed and developed by WebSiteMy",
+    "images": {
+      "student": "نُمو student interface showing activities, points, and learning navigation",
+      "garden": "The motivational visual garden in the نُمو learning platform"
+    },
+    "objectives": {
+      "objective1": "Support children from Arabic-speaking families with early-grade subjects following the Turkish curriculum.",
+      "objective2": "Help teachers prepare content and assignments and follow student progress.",
+      "objective3": "Deliver child-friendly learning through audio, visuals, and interactive activities.",
+      "objective4": "Enable families to follow student progress through private shared reports."
+    },
+    "challenges": {
+      "challenge1": "Support Arabic and Turkish in the student area with the appropriate reading direction.",
+      "challenge2": "Separate teacher and student permissions and control access to private messages and media.",
+      "challenge3": "Provide image, audio, and video storage suited to the hosting environment using Cloudinary.",
+      "challenge4": "Design an installable experience for small screens with clear feedback when connectivity is lost."
+    },
+    "features": {
+      "feature1": "Teacher dashboard for classes, student accounts, and access management.",
+      "feature2": "Create, preview, and publish assignments, practice, and activities.",
+      "feature3": "Selection, matching, listening, word, story, and voice-response activities.",
+      "feature4": "Arabic and Turkish student interface with RTL and LTR support.",
+      "feature5": "Review responses and track student results and progress.",
+      "feature6": "Points and a visual garden that encourage continued learning.",
+      "feature7": "Private teacher–student messaging with text, images, and voice.",
+      "feature8": "Video content and private reports that can be shared with families.",
+      "feature9": "Installable student web app in supported browsers."
+    }
+  },
   "header": {
     "nav": {
       "home": "Home",
@@ -19,7 +205,7 @@
     },
     "contact": {
       "title": "Contact Us",
-      "email": "info@websitemy.com",
+      "email": "ahmeddalhalabi1@gmail.com",
       "phone": "+905313345111",
       "location": "Bursa \\ Turkey"
     },
@@ -56,36 +242,29 @@
       "members": {
         "member1": {
           "name": "Ahmed Al-Mubayed",
-          "role": "Director",
+          "role": "General Manager",
           "skills": [
-            "General Manager"
+            "Project & Tech Management",
+            "Strategic Leadership",
+            "Business Development"
           ]
         },
         "member2": {
           "name": "Mahmoud Al-Mubayed",
           "role": "Full Stack Web Developer",
           "skills": [
-            "React",
-            "Node.js",
-            "MongoDB",
-            "next.js"
+            "Advanced Full Stack",
+            "React & Next.js",
+            "Node.js & APIs"
           ]
         },
         "member3": {
-          "name": "Asma Al-Juma",
-          "role": "UI/UX Designer",
-          "skills": [
-            "Figma",
-            "Adobe XD",
-            "User Research"
-          ]
-        },
-        "member4": {
           "name": "Sara Hallaq",
           "role": "Frontend Developer",
           "skills": [
-            "React",
-            "Javascript"
+            "Frontend Development",
+            "UI/UX Experience Design",
+            "React & Tailwind CSS"
           ]
         }
       }
@@ -110,6 +289,8 @@
       "message": "Message",
       "messagePlaceholder": "Write your message here...",
       "required": "*",
+      "openEmail": "Open message in email app",
+      "emailDraftNotice": "We will open a draft in your email app. Review it and send it there; this website does not send the message automatically. You can also contact us by phone or WhatsApp.",
       "submit": "Send Message",
       "submitting": "Sending...",
       "success": "Your message has been sent successfully! We'll contact you soon."
@@ -141,7 +322,7 @@
       "title": "Frequently Asked Questions",
       "q1": {
         "question": "How long does project development take?",
-        "answer": "Development time varies based on project complexity, typically 2-8 weeks for small to medium projects."
+        "answer": "It depends on the project size: 2-3 weeks for a simple website, 4-6 weeks for an online store, and 6-10 weeks for a custom application."
       },
       "q2": {
         "question": "Do you provide maintenance services?",
@@ -233,6 +414,69 @@
     }
   },
   "projectDetail": {
+    "fullStory": "The full story",
+    "challengesSummary": "See the technical details and solutions",
+    "show": "Show",
+    "hide": "Hide",
+    "goalsTitle": "What we set out to achieve",
+    "headings": {
+      "video": "See {{name}} in action",
+      "features": "What the project offers",
+      "challenges": "Challenges we faced",
+      "challengesSolved": "Challenges we faced and how we solved them",
+      "tech": "Built with tools we trust",
+      "reviews": "What people say about it",
+      "related": "Projects you may like"
+    },
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "openImage": "View image full size",
+    "visit": "Visit website",
+    "similar": "I want a similar project",
+    "similarShort": "Similar project",
+    "whatsappMessage": "Hello, I'd like a project similar to {{name}}",
+    "live": "Live",
+    "works": "Our work",
+    "info": "Project details",
+    "allWorks": "All projects",
+    "readStory": "Read the full story",
+    "readMore": "Read more",
+    "showLess": "Show less",
+    "showAllFeatures": "Show all features ({{count}})",
+    "showAllReviews": "Show all reviews ({{count}})",
+    "problem": "Challenge",
+    "solution": "Solution",
+    "nav": {
+      "label": "Project sections",
+      "overview": "Overview",
+      "video": "Video",
+      "features": "Features",
+      "challenges": "Challenges",
+      "tech": "Technologies",
+      "reviews": "Reviews"
+    },
+    "summary": {
+      "idea": "The idea",
+      "built": "What we built",
+      "result": "The result"
+    },
+    "facts": {
+      "duration": "Timeline",
+      "category": "Field",
+      "technologies": "Technologies",
+      "techCount": "{{count}} technologies",
+      "rating": "Rating",
+      "status": "Status",
+      "delivery": "Delivery"
+    },
+    "cta": {
+      "kicker": "Start your project",
+      "title": "Have a similar project in mind?",
+      "text": "We design and build projects like {{name}} from idea to launch. Tell us about yours.",
+      "whatsapp": "Chat on WhatsApp",
+      "quote": "Request a quote"
+    },
     "notFound": "Project not found",
     "backToHome": "Back to Home",
     "livePreview": "Live Preview",
@@ -244,6 +488,8 @@
       "reviews": "Reviews"
     },
     "sections": {
+      "challengesSolved": "Challenges and how we solved them",
+      "related": "More projects",
       "technologiesUsed": "Technologies Used",
       "video": "Video",
       "overview": "Overview",
@@ -331,7 +577,7 @@
     "service3": {
       "title": "Startup Applications",
       "description": "We turn your idea into a professional app ready to launch in the market",
-      "feature1": "MVP development in 4-6 weeks",
+      "feature1": "MVP development in 6-10 weeks",
       "feature2": "Modern and attractive UX/UI design",
       "feature3": "Scalable technical architecture"
     },
@@ -346,7 +592,7 @@
       "title": "Community Giving Initiative",
       "description": "We provide our services free for organizations and associations serving the community",
       "feature1": "Free website development",
-      "feature2": "Technical support for 3 months",
+      "feature2": "One month of free technical support",
       "feature3": "Free hosting for the first year"
     }
   },
@@ -383,6 +629,7 @@
     }
   },
   "currentProjects": {
+    "kicker": "What we are building now",
     "title": "Projects in Progress",
     "sections": {
       "technologies": "Technologies Used",
@@ -398,6 +645,31 @@
       "button": "Contact Us"
     },
     "projects": {
+      "emadConsulting": {
+        "shortTitle": "Lawyer Emad's project",
+        "name": "Lawyer Emad's project",
+        "status": "In development",
+        "expectedDuration": "About two and a half months",
+        "tagline": "A bilingual personal website presenting Emad's expertise in advocacy, training, guide development and professional mentoring, with easy consultation booking.",
+        "features": {
+          "feature1": {
+            "title": "Clear services",
+            "desc": "Advocacy, training and training of trainers, guide development, and professional mentoring."
+          },
+          "feature2": {
+            "title": "WhatsApp booking",
+            "desc": "A booking form that sends the consultation request straight to WhatsApp."
+          },
+          "feature3": {
+            "title": "Arabic and English",
+            "desc": "Switches between the two languages with the right reading direction, keeping the current section."
+          },
+          "feature4": {
+            "title": "Experience and guides",
+            "desc": "Sections for experience and projects, a library of knowledge guides, and a dedicated About page."
+          }
+        }
+      },
       "arabiaSwim": {
         "shortTitle": "arabia-swim",
         "name": "Arabia Swim - Therapeutic Swimming",
@@ -475,27 +747,24 @@
           }
         }
       },
-      "economicsLessons": {
-        "shortTitle": "Economics Lessons Platform",
-        "name": "Integrated Economics Lessons Platform",
-        "status": "In Development",
-        "tagline": "Advanced educational platform for economics lessons with subscription system and comprehensive academic progress tracking",
+      "cncVoice": {
+        "shortTitle": "Voice-controlled CNC",
+        "name": "Blender add-on for voice control of a CNC machine",
+        "status": "In development",
+        "expectedDuration": "Two months",
+        "tagline": "A Blender add-on that lets users carry out their work on a CNC machine by voice, without entering commands by hand.",
         "features": {
           "feature1": {
-            "title": "Featured Homepage",
-            "desc": "Attractive user interface providing a great browsing experience for students"
+            "title": "Voice control",
+            "desc": "Users run tasks by speaking instead of typing commands or navigating menus."
           },
           "feature2": {
-            "title": "Subscription-Based Content",
-            "desc": "Subscription system that allows access to lessons based on the package"
+            "title": "Built into Blender",
+            "desc": "Runs inside Blender itself, so design and execution stay in one place."
           },
           "feature3": {
-            "title": "Academic Progress Tracking",
-            "desc": "Integrated roadmap to understand and track academic level"
-          },
-          "feature4": {
-            "title": "Video & Visual Content",
-            "desc": "Dedicated sections for publishing videos and visual explanations"
+            "title": "Connected to the CNC machine",
+            "desc": "Turns work designed in Blender into real output on a CNC machine."
           }
         }
       }
@@ -554,15 +823,15 @@
         "intro": "The cost depends on the type of project and its requirements:",
         "pricing": {
           "simple": "Simple informational website (5-8 pages):",
-          "simplePrice": "Starting from $350",
+          "simplePrice": "Starting from $300",
           "medium": "Medium company website (10-15 pages):",
           "mediumPrice": "Starting from $500",
           "smallStore": "Small online store (up to 100 products):",
-          "smallStorePrice": "Starting from $700",
+          "smallStorePrice": "Starting from $500",
           "largeStore": "Large online store (more than 100 products):",
           "largeStorePrice": "Starting from $1,500",
           "webapp": "Custom web application:",
-          "webappPrice": "Starting from $1,200"
+          "webappPrice": "Starting from $1,000"
         },
         "conclusion": "We provide a detailed and free quote after accurately understanding your needs."
       },
@@ -636,6 +905,9 @@
     }
   },
   "reviewSystem": {
+    "loadError": "Reviews could not be loaded. Please try again later.",
+    "submitError": "Your review could not be saved. Your text has been kept; please try again.",
+    "submitSuccess": "Your review has been saved successfully.",
     "title": "Reviews",
     "reviewsCount": "review",
     "addReviewTitle": "Add Your Review",

@@ -32,7 +32,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       <div className="relative overflow-hidden h-72 md:h-[22rem]">
         <LazyImage
           src={optimizeImage(project.image, 800, 600)}
-          alt={project.title}
+          alt={project.imageAlt || project.title}
           className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
         />
         
@@ -72,28 +72,28 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         </p>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-4 pt-3">
+        <div className={project.liveUrlLabel ? 'flex flex-col gap-3 pt-3' : 'flex items-center gap-4 pt-3'}>
           {/* Live Preview Button */}
           {project.liveUrl && (
-            <MicroInteractions type="button" intensity="medium">
+            <MicroInteractions type="button" intensity="medium" className={project.liveUrlLabel ? 'w-full' : ''}>
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex-1 inline-flex items-center justify-center gap-2 ${isRTL ? 'order-2 flex-row-reverse' : 'order-1'} px-3 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-xl hover:from-cyan-600 hover:to-blue-700 transition-all transform hover:scale-105 text-sm font-semibold shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50`}
+                className={`flex-1 inline-flex items-center justify-center gap-2 ${project.liveUrlLabel ? 'w-full' : ''} ${isRTL ? 'order-2 flex-row-reverse' : 'order-1'} px-3 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-xl hover:from-cyan-600 hover:to-blue-700 transition-all transform hover:scale-105 text-sm font-semibold shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50`}
               >
                 <Eye className="w-4 h-4 flex-shrink-0" />
-                <span className="whitespace-nowrap">{isRTL ? 'معاينة مباشرة' : 'Live Preview'}</span>
+                <span className={project.liveUrlLabel ? 'max-w-[160px] text-center leading-relaxed' : 'whitespace-nowrap'}>{project.liveUrlLabel || t('projectDetail.livePreview')}</span>
               </a>
             </MicroInteractions>
           )}
           
           {/* View Details Button */}
-          <MicroInteractions type="button" intensity="medium">
+          <MicroInteractions type="button" intensity="medium" className={project.liveUrlLabel ? 'w-full' : ''}>
             <Link
               to={`/project/${project.id}`}
               dir={isRTL ? 'rtl' : 'ltr'}
-              className={`flex-1 inline-flex items-center gap-2 ${isRTL ? 'order-1 justify-start text-right pr-4' : 'order-2 justify-center'} px-3 py-2.5 bg-gray-800/80 border border-gray-600 text-gray-300 rounded-xl hover:bg-gray-700 hover:border-cyan-500/50 hover:text-cyan-300 transition-all transform hover:scale-105 text-sm font-semibold`}
+              className={`flex-1 inline-flex items-center gap-2 ${project.liveUrlLabel ? 'w-full' : ''} ${isRTL ? 'order-1 justify-start text-right pr-4' : 'order-2 justify-center'} px-3 py-2.5 bg-gray-800/80 border border-gray-600 text-gray-300 rounded-xl hover:bg-gray-700 hover:border-cyan-500/50 hover:text-cyan-300 transition-all transform hover:scale-105 text-sm font-semibold`}
             >
               <span className="whitespace-nowrap">{t('projects.card.viewDetails')}</span>
               <ExternalLink className="w-4 h-4 flex-shrink-0" />

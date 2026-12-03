@@ -44,7 +44,7 @@ const LanguageSwitcher = () => {
         className={`flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-cyan-500/10 to-purple-500/10 hover:from-cyan-500/20 hover:to-purple-500/20 border border-cyan-500/30 hover:border-cyan-500/50 transition-all duration-300 group ${
           isRTL ? "flex-row-reverse" : "flex-row"
         }`}
-        aria-label="Change Language"
+        aria-label={`${getLanguageCode(currentLanguage)} - Change Language`}
       >
         <Globe className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform" />
         <span className="text-white text-xs font-bold tracking-wider">

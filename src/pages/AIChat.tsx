@@ -449,7 +449,7 @@ export default function AIChat() {
   return (
     <section
       dir={isPageRTL ? "rtl" : "ltr"}
-      className="h-[100dvh] overflow-hidden bg-[#070b12] px-2 pb-2 pt-20 text-white sm:px-5 sm:pb-5 sm:pt-24"
+      className="pd h-[100dvh] overflow-hidden px-2 pb-2 pt-20 text-white sm:px-5 sm:pb-5 sm:pt-24"
     >
       <div className="mx-auto flex h-full w-full max-w-6xl flex-col gap-2 overflow-hidden">
         <header className="shrink-0 border-b border-white/10 pb-2">
@@ -483,7 +483,7 @@ export default function AIChat() {
         </header>
 
         <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <div className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0d1320] shadow-2xl shadow-black/30">
+          <div className="flex min-h-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#141D33]/80 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur-xl">
             <div className="flex items-center border-b border-white/10 px-4 py-2">
               <div className="flex items-center gap-2 text-sm text-slate-300">
                 <MessageSquareText className="h-4 w-4 text-cyan-200" />
@@ -579,7 +579,7 @@ export default function AIChat() {
             </div>
 
             <form
-              className="shrink-0 border-t border-white/10 bg-[#0a101b] p-3 sm:p-4"
+              className="shrink-0 border-t border-white/10 bg-[#0E1526]/80 p-3 sm:p-4"
               onSubmit={(event) => {
                 event.preventDefault();
                 sendMessage();
@@ -598,7 +598,8 @@ export default function AIChat() {
                   }}
                   rows={1}
                   placeholder={t("aiChat.inputPlaceholder")}
-                  className="min-h-[48px] flex-1 resize-none rounded-lg border border-white/10 bg-white/[0.055] px-4 py-3 text-sm leading-6 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/15 sm:text-base"
+                  aria-label={t("aiChat.inputPlaceholder")}
+                  className="min-h-[48px] min-w-0 flex-1 resize-none rounded-lg border border-white/10 bg-white/[0.055] px-4 py-3 text-base leading-6 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/15"
                   disabled={isLoading}
                 />
                 <button
@@ -635,7 +636,7 @@ export default function AIChat() {
             </form>
           </div>
 
-          <aside className="hidden rounded-lg border border-white/10 bg-[#0d1320] p-4 lg:block lg:self-start">
+          <aside className="hidden rounded-3xl border border-white/10 bg-white/[0.035] p-5 lg:block lg:self-start">
             <h2 className="mb-3 text-sm font-semibold text-white">
               {t("aiChat.quickQuestions.title")}
             </h2>

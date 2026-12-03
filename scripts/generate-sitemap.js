@@ -4,6 +4,8 @@ import path from 'path';
 
 // مؤقتاً سنقوم بإنشاء البيانات يدوياً
 const projects = [
+  { id: 'sila-pc-streaming' },
+  { id: 'numou-learning-platform' },
   { id: 'alaa-almasri-platform' },
   { id: 'akkkr-real-estate' },
   { id: 'arabia-swim' },

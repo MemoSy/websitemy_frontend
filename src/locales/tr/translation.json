@@ -1,4 +1,190 @@
 {
+  "pages": {
+    "maya": {"title":"Maya'ya sorun","subtitle":"Yapay zekâ asistanınız, şu an çevrimiçi","aria":"WebSiteMy yapay zekâ asistanı Maya ile sohbeti açın"},
+    "footer": {"backToTop":"Başa dön"},
+    "cta": {
+      "text": "Web siteleri, mağazalar ve uygulamaları fikirden yayına kadar tasarlıyor ve geliştiriyoruz. Fikrinizi anlatın."
+    },
+    "about": {
+      "kicker": "Bizi tanıyın",
+      "valuesKicker": "Bizi farklı kılan",
+      "teamKicker": "Ekip"
+    },
+    "contact": {
+      "kicker": "Sizden haber almak isteriz",
+      "whatsapp": "WhatsApp'tan yazın",
+      "whatsappMessage": "Merhaba, bir proje hakkında bilgi almak istiyorum.",
+      "whatsappLabel": "WhatsApp",
+      "email": "E-posta gönderin",
+      "formKicker": "Mesaj gönderin",
+      "infoKicker": "İletişim yolları",
+      "faqKicker": "Hızlı yanıtlar",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı"
+    }
+  },
+  "home": {
+    "swipeHint": "Daha fazlası için kaydırın"
+  },
+  "silaApp": {
+    "title": "Sila — Bilgisayarın Telefonunda",
+    "description": "Windows bilgisayarını ses, uzaktan kontrol ve iki yönlü dosya aktarımıyla Android telefona veya başka bir bilgisayara taşıyan WebSiteMy ürünü. Şu anda deneme dönemindedir; gelecekte abonelikler planlanmaktadır.",
+    "fullDescription": "Sila, WebSiteMy ekibinin geliştirdiği bir uzaktan yayın ve kontrol sistemidir. Ev ağı veya internet üzerinden Windows bilgisayarına Android telefondan ya da başka bir Windows bilgisayarından erişim sağlar. Sistem, ana bilgisayardaki Sila Host, Android için Sila ve ikinci bilgisayardaki Sila Remote PC uygulamalarından oluşur. Eşleştirme, hesap oluşturmadan veya modem ayarlarını elle değiştirmeden QR kodunu tarayıp cihazı onaylayarak başlar. Sila; HEVC ekran yayını ve ses, dokunmatik ve klavye girişi, oyun kumandası desteği ve yayın sırasında iki yönlü dosya aktarımı sunar. Tek bir uygulama paylaşılabilir veya telefona uygun sanal ekran kullanılabilir. Cihaz bazında izinler ve şifreli bağlantılar bulunur. Windows 10 veya 11, HEVC kodlamayı destekleyen ekran kartı ve Android 8 ya da üzeri gerekir. Şu anda iPhone uygulaması yoktur. Yayın kalitesi ve gecikme donanıma ve ağa bağlıdır; sıkı hile önleme sistemlerine sahip bazı oyunlar benzetilmiş girişleri kısıtlayabilir. Sila kendi ürünümüzdür ve satılık değildir. Sürekli geliştirmeyle birlikte deneme dönemindedir; gelecekteki abonelik fiyatları henüz açıklanmamıştır. Sila alan adı belirlenene kadar geçici bağlantı şirketimizin sitesine yönlendirir.",
+    "status": "Deneme döneminde — geliştirme sürüyor",
+    "delivery": "WebSiteMy ekibinin kendi ürünü — satılık değildir",
+    "linkLabel": "Şirket sitesi — Sila bağlantısı yakında",
+    "imageAlt": "Bilgisayardan telefona yayını gösteren geçici Sila çizimi; uygulama ekran görüntüsü değildir",
+    "objectives": {
+      "objective1": "Windows bilgisayarına evde veya dışarıda telefondan ya da başka bir bilgisayardan erişim sağlamak.",
+      "objective2": "Yayın, uzaktan kontrol, oyun ve dosya aktarımını kolay eşleştirmeyle birleştirmek.",
+      "objective3": "Bilgisayar sahibinin onaylanan cihazları, izinleri ve paylaşılan içeriği yönetmesini sağlamak."
+    },
+    "challenges": {
+      "challenge1": "Ekran kartıyla HEVC kodlaması kullanan düşük gecikmeli yayın motoru geliştirmek.",
+      "challenge2": "Paket kaybını, değişken Wi-Fi kalitesini ve ev dışı bağlantıları yönetmek.",
+      "challenge3": "Android ve Windows arasında dokunmatik, klavye ve sanal Xbox kumanda girişlerini koordine etmek.",
+      "challenge4": "Kolay eşleştirmeyi cihaz onayı, bağlantı PIN'i, izinler ve şifrelemeyle birleştirmek."
+    },
+    "features": {
+      "feature1": "Sila Host, Android için Sila ve Sila Remote PC uygulamalarından oluşan sistem.",
+      "feature2": "Hesapsız ve elle modem ayarı gerektirmeyen, bilgisayar sahibinin onayına bağlı QR eşleştirmesi.",
+      "feature3": "Ev ağı veya internet üzerinden bilgisayar ekranı ve ses yayını.",
+      "feature4": "Donanıma ve ağa bağlı olarak 1080p ve 60 fps'ye kadar yayın desteği.",
+      "feature5": "Dokunmatik kontrol, telefon klavyesi, sanal Xbox kumandası ve özelleştirilebilir düğmeler.",
+      "feature6": "İki yönlü dosya aktarımı ve sahibinin izin verdiği klasörlere erişim.",
+      "feature7": "Tek uygulama paylaşımı veya telefon boyutlarına uygun sanal ekran.",
+      "feature8": "Şifreli bağlantılar, cihaz onayı, dört haneli bağlantı PIN'i ve cihaz bazında izinler.",
+      "feature9": "Windows 10 ve 11 ile Android 8 ve üzeri desteği; şu anda iPhone uygulaması bulunmamaktadır."
+    }
+  },
+  "siteAudit": { "closeCalculator": "Proje maliyet hesaplayıcısını kapat" },
+  "numouPlatform": {
+    "facts": {
+      "gradesLabel": "Hedef kitle",
+      "grades": "1–3. sınıflar",
+      "languagesLabel": "Diller",
+      "languages": "Arapça · Türkçe",
+      "platformLabel": "Platform",
+      "platform": "Web + PWA"
+    },
+    "highlights": {
+      "idea": "Türk okullarında okuyan çocuklar ve onlara Türkçe, matematik ve İngilizcede destek olmak isteyen Arap aileler.",
+      "built": "Öğretmen, öğrenci ve aile için tek platform: sesli ve görsel etkinlikler, cevap takibi ve özel raporlar.",
+      "result": "Bir buçuk ayda tamamlanıp yayına alındı, telefona uygulama olarak kurulabiliyor ve geliştirilmeye devam ediyor."
+    },
+    "featureGroups": {
+      "teacher": {
+        "title": "Öğretmen",
+        "items": [
+          {
+            "title": "Sınıflar ve hesaplar",
+            "text": "Sınıflar, öğrenci hesapları ve erişim tek panelden."
+          },
+          {
+            "title": "Yayına hazır etkinlikler",
+            "text": "Alıştırma ve etkinlikleri hazırlayıp yayından önce önizleme."
+          },
+          {
+            "title": "İnceleme ve takip",
+            "text": "Cevapları inceleme, her öğrencinin sonuç ve ilerlemesini izleme."
+          },
+          {
+            "title": "Özel mesajlar",
+            "text": "Öğrenciyle metin, görsel ve sesle iletişim."
+          }
+        ]
+      },
+      "student": {
+        "title": "Öğrenci",
+        "items": [
+          {
+            "title": "Çeşitli etkinlikler",
+            "text": "Seçme, eşleştirme, dinleme, kelime, hikaye ve sesli cevap."
+          },
+          {
+            "title": "Arapça veya Türkçe",
+            "text": "Çocuk dilini seçer, arayüz RTL ve LTR arasında değişir."
+          },
+          {
+            "title": "Puanlar ve bahçe",
+            "text": "Çocuğu öğrenmeye devam etmeye teşvik eden görsel bahçe."
+          },
+          {
+            "title": "Uygulama gibi çalışır",
+            "text": "Tarayıcıdan telefona kurulabilir."
+          }
+        ]
+      },
+      "family": {
+        "title": "Aile",
+        "items": [
+          {
+            "title": "Özel raporlar",
+            "text": "Aileyle paylaşılabilen ilerleme raporları."
+          },
+          {
+            "title": "Video içerik",
+            "text": "Çocuğun evde izleyebileceği video dersler."
+          }
+        ]
+      }
+    },
+    "challengeDetails": [
+      {
+        "title": "İki dil, iki yön",
+        "problem": "Öğrenci alanı Arapça ve Türkçe; iki dil farklı yönlerde okunuyor.",
+        "solution": "Dil seçildiğinde arayüz otomatik olarak RTL ve LTR arasında değişir."
+      },
+      {
+        "title": "Özel mesajlar ve medya",
+        "problem": "Öğretmen ile öğrenci arasındaki mesaj, görsel ve ses kayıtları özeldir.",
+        "solution": "Her rol için ayrı yetkiler; özel medyaya yalnızca sahipleri erişebilir."
+      },
+      {
+        "title": "Görsel, ses ve video depolama",
+        "problem": "Standart barındırma depolamasına uymayan çok sayıda medya dosyası.",
+        "solution": "Medya, barındırma ortamına uygun şekilde Cloudinary'de saklanır."
+      },
+      {
+        "title": "Küçük ekranlar, kesintili bağlantı",
+        "problem": "Çocuklar çoğunlukla telefon kullanıyor ve bağlantı kesilebiliyor.",
+        "solution": "Kurulabilir web uygulaması ve bağlantı kesildiğinde açıklayıcı bir sayfa."
+      }
+    ],
+    "title": "نُمو — Çocuklar İçin Etkileşimli Eğitim Platformu",
+    "description": "Türk müfredatına uygun, birinci sınıftan üçüncü sınıfa kadar çocuklar için görsel ve sesli etkinlikleri, öğretmen takibini, Arapça ve Türkçe öğrenci arayüzünü ve puanlarla desteklenen bahçe deneyimini bir araya getiren eğitim platformu.",
+    "fullDescription": "نُمو, Türk okullarında okuyan çocukların Arapça konuşan ailelerini desteklemek amacıyla birinci, ikinci ve üçüncü sınıflar için geliştirilmiş etkileşimli bir eğitim platformudur. Türkçe, matematik ve İngilizce derslerini kapsar; görsel ve sesli içeriği öğretmen takibiyle birleştirir. Öğretmenler sınıfları ve öğrenci hesaplarını yönetebilir, ödevler ve alıştırmalar hazırlayabilir, eşleştirme, dinleme, kelime ve hikâye etkinlikleri yayımlayabilir, yanıtları inceleyip ilerlemeyi takip edebilir. Çocuklar öğretmenin sağladığı hesaplarla giriş yapar ve öğrenci alanında Arapça veya Türkçeyi seçer. Puanlar ve görsel bahçe öğrenmeye katılımı destekler. Platform ayrıca metin, resim ve sesli özel mesajlaşma, video içerikleri ve aileyle paylaşılabilen özel raporlar sunar. WebSiteMy, tasarım ve geliştirmenin tamamını bir buçuk ayda gerçekleştirmiştir. Proje tamamlanmış ve yayımlanmıştır; iyileştirmeler sürmektedir. Öğrenci web uygulaması desteklenen tarayıcılarda yüklenebilir; bağlantı kesildiğinde bilgilendirme sayfası gösterilir.",
+    "duration": "1,5 ay",
+    "status": "Tamamlandı ve yayında — iyileştirmeler sürüyor",
+    "delivery": "Tasarım ve geliştirmenin tamamı WebSiteMy tarafından yapıldı",
+    "images": {
+      "student": "نُمو öğrenci arayüzünde etkinlikler, puanlar ve öğrenme bağlantıları",
+      "garden": "نُمو eğitim platformundaki motive edici görsel bahçe"
+    },
+    "objectives": {
+      "objective1": "Arapça konuşan ailelerin çocuklarını Türk müfredatına uygun ilk sınıf derslerinde desteklemek.",
+      "objective2": "Öğretmenlerin içerik ve ödev hazırlamasını ve öğrencileri takip etmesini kolaylaştırmak.",
+      "objective3": "Ses, görseller ve etkileşimli etkinliklerle çocuklara uygun bir öğrenme deneyimi sunmak.",
+      "objective4": "Öğrencinin ilerlemesini aileyle özel raporlar üzerinden paylaşmak."
+    },
+    "challenges": {
+      "challenge1": "Öğrenci alanında Arapça ve Türkçeyi uygun yazı yönleriyle desteklemek.",
+      "challenge2": "Öğretmen ve öğrenci yetkilerini ayırmak, özel mesaj ve medyaya erişimi kontrol etmek.",
+      "challenge3": "Cloudinary ile barındırma ortamına uygun resim, ses ve video depolaması sağlamak.",
+      "challenge4": "Küçük ekranlara uygun, yüklenebilir bir deneyim ve bağlantı kesintisinde açık bilgilendirme sunmak."
+    },
+    "features": {
+      "feature1": "Öğretmen panelinden sınıf, öğrenci hesabı ve erişim yönetimi.",
+      "feature2": "Ödev, alıştırma ve etkinlik hazırlama, önizleme ve yayımlama.",
+      "feature3": "Seçim, eşleştirme, dinleme, kelime, hikâye ve sesli yanıt etkinlikleri.",
+      "feature4": "RTL ve LTR destekli Arapça ve Türkçe öğrenci arayüzü.",
+      "feature5": "Yanıtları inceleme, öğrenci sonuçlarını ve ilerlemeyi takip etme.",
+      "feature6": "Öğrenmeye devam etmeyi teşvik eden puanlar ve görsel bahçe.",
+      "feature7": "Öğretmen ve öğrenci arasında metin, resim ve sesli özel mesajlaşma.",
+      "feature8": "Video içerikleri ve aileyle paylaşılabilen özel raporlar.",
+      "feature9": "Desteklenen tarayıcılarda yüklenebilir öğrenci web uygulaması."
+    }
+  },
   "header": {
     "nav": {
       "home": "Ana Sayfa",
@@ -19,7 +205,7 @@
     },
     "contact": {
       "title": "İletişim",
-      "email": "info@websitemy.com",
+      "email": "ahmeddalhalabi1@gmail.com",
       "phone": "+905313345111",
       "location": "Bursa \\ Türkiye"
     },
@@ -56,36 +242,29 @@
       "members": {
         "member1": {
           "name": "Ahmed Al-Mubayed",
-          "role": "Müdür",
+          "role": "Genel Müdür",
           "skills": [
-            "Genel Müdür"
+            "Proje ve Teknoloji Yönetimi",
+            "Stratejik Liderlik",
+            "İş Geliştirme"
           ]
         },
         "member2": {
           "name": "Mahmut Elmabit",
           "role": "Full Stack Web Geliştirici",
           "skills": [
-            "React",
-            "Node.js",
-            "MongoDB",
-            "next.js"
+            "İleri Düzey Full Stack",
+            "React & Next.js",
+            "Node.js & APIs"
           ]
         },
         "member3": {
-          "name": "Asma Al-Juma",
-          "role": "UI/UX Tasarımcı",
-          "skills": [
-            "Figma",
-            "Adobe XD",
-            "User Research"
-          ]
-        },
-        "member4": {
           "name": "Sara Hallaq",
           "role": "Frontend Geliştirici",
           "skills": [
-            "React",
-            "Javascript"
+            "Frontend Geliştirme",
+            "UI/UX Deneyim Tasarımı",
+            "React & Tailwind CSS"
           ]
         }
       }
@@ -110,6 +289,8 @@
       "message": "Mesaj",
       "messagePlaceholder": "Mesajınızı buraya yazın...",
       "required": "*",
+      "openEmail": "Mesajı e-posta uygulamasında aç",
+      "emailDraftNotice": "E-posta uygulamanızda bir taslak açacağız. Taslağı kontrol edip oradan gönderin; bu site mesajı otomatik göndermez. Telefon veya WhatsApp üzerinden de bize ulaşabilirsiniz.",
       "submit": "Mesaj Gönder",
       "submitting": "Gönderiliyor...",
       "success": "Mesajınız başarıyla gönderildi! Yakında sizinle iletişime geçeceğiz."
@@ -141,7 +322,7 @@
       "title": "Sıkça Sorulan Sorular",
       "q1": {
         "question": "Proje geliştirme ne kadar sürer?",
-        "answer": "Geliştirme süresi projenin karmaşıklığına göre değişir, küçük ve orta ölçekli projeler için genellikle 2-8 hafta."
+        "answer": "Süre projenin büyüklüğüne bağlıdır: basit bir web sitesi için 2-3 hafta, e-ticaret mağazası için 4-6 hafta, özel uygulama için 6-10 hafta."
       },
       "q2": {
         "question": "Bakım hizmetleri sunuyor musunuz?",
@@ -233,6 +414,69 @@
     }
   },
   "projectDetail": {
+    "fullStory": "Hikayenin tamamı",
+    "challengesSummary": "Teknik ayrıntıları ve çözümleri görün",
+    "show": "Göster",
+    "hide": "Gizle",
+    "goalsTitle": "Neyi başarmak istedik",
+    "headings": {
+      "video": "{{name}} nasıl çalışıyor, izleyin",
+      "features": "Proje neler sunuyor",
+      "challenges": "Karşılaştığımız zorluklar",
+      "challengesSolved": "Karşılaştığımız zorluklar ve çözümlerimiz",
+      "tech": "Güvendiğimiz araçlarla geliştirildi",
+      "reviews": "Deneyenlerin yorumları",
+      "related": "İlginizi çekebilecek projeler"
+    },
+    "close": "Kapat",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "openImage": "Görseli tam boyutta aç",
+    "visit": "Siteyi ziyaret et",
+    "similar": "Benzer bir proje istiyorum",
+    "similarShort": "Benzer proje",
+    "whatsappMessage": "Merhaba, {{name}} projesine benzer bir proje istiyorum",
+    "live": "Yayında",
+    "works": "Çalışmalarımız",
+    "info": "Proje bilgileri",
+    "allWorks": "Tüm projeler",
+    "readStory": "Hikayenin tamamını oku",
+    "readMore": "Devamını oku",
+    "showLess": "Daha az göster",
+    "showAllFeatures": "Tüm özellikleri göster ({{count}})",
+    "showAllReviews": "Tüm yorumları göster ({{count}})",
+    "problem": "Zorluk",
+    "solution": "Çözüm",
+    "nav": {
+      "label": "Proje bölümleri",
+      "overview": "Genel bakış",
+      "video": "Video",
+      "features": "Özellikler",
+      "challenges": "Zorluklar",
+      "tech": "Teknolojiler",
+      "reviews": "Yorumlar"
+    },
+    "summary": {
+      "idea": "Fikir",
+      "built": "Ne geliştirdik",
+      "result": "Sonuç"
+    },
+    "facts": {
+      "duration": "Süre",
+      "category": "Alan",
+      "technologies": "Teknolojiler",
+      "techCount": "{{count}} teknoloji",
+      "rating": "Puan",
+      "status": "Durum",
+      "delivery": "Teslimat"
+    },
+    "cta": {
+      "kicker": "Projenize başlayalım",
+      "title": "Benzer bir proje mi düşünüyorsunuz?",
+      "text": "{{name}} gibi projeleri fikirden yayına kadar tasarlıyor ve geliştiriyoruz. Bize fikrinizi anlatın.",
+      "whatsapp": "WhatsApp'tan yazın",
+      "quote": "Teklif isteyin"
+    },
     "notFound": "Proje bulunamadı",
     "backToHome": "Ana Sayfaya Dön",
     "livePreview": "Canlı Önizleme",
@@ -244,6 +488,8 @@
       "reviews": "İncelemeler"
     },
     "sections": {
+      "challengesSolved": "Zorluklar ve çözümlerimiz",
+      "related": "Diğer projeler",
       "technologiesUsed": "Kullanılan Teknolojiler",
       "video": "Video",
       "overview": "Genel Bakış",
@@ -331,7 +577,7 @@
     "service3": {
       "title": "Startup Uygulamaları",
       "description": "Fikrinizi pazarda piyasaya sürmeye hazır profesyonel bir uygulamaya dönüştürüyoruz",
-      "feature1": "4-6 haftada MVP geliştirme",
+      "feature1": "6-10 haftada MVP geliştirme",
       "feature2": "Modern ve çekici UX/UI tasarım",
       "feature3": "Ölçeklenebilir teknik mimari"
     },
@@ -346,7 +592,7 @@
       "title": "Toplumsal Katkı Girişimi",
       "description": "Topluluğa hizmet eden kuruluşlar ve dernekler için ücretsiz hizmet sunuyoruz",
       "feature1": "Ücretsiz web sitesi geliştirme",
-      "feature2": "3 ay teknik destek",
+      "feature2": "1 ay ücretsiz teknik destek",
       "feature3": "İlk yıl ücretsiz hosting"
     }
   },
@@ -383,6 +629,7 @@
     }
   },
   "currentProjects": {
+    "kicker": "Şu an üzerinde çalıştıklarımız",
     "title": "Devam Eden Projeler",
     "sections": {
       "technologies": "Kullanılan Teknolojiler",
@@ -398,6 +645,31 @@
       "button": "Bizimle İletişime Geçin"
     },
     "projects": {
+      "emadConsulting": {
+        "shortTitle": "Avukat Emad'ın projesi",
+        "name": "Avukat Emad'ın projesi",
+        "status": "Geliştiriliyor",
+        "expectedDuration": "Yaklaşık iki buçuk ay",
+        "tagline": "Emad'ın savunuculuk, eğitim, rehber hazırlama ve mesleki mentorluk alanlarındaki deneyimini tanıtan, kolay danışmanlık randevusu sunan iki dilli kişisel web sitesi.",
+        "features": {
+          "feature1": {
+            "title": "Net hizmet sunumu",
+            "desc": "Savunuculuk, eğitim ve eğitici eğitimi, rehber hazırlama ve mesleki mentorluk."
+          },
+          "feature2": {
+            "title": "WhatsApp ile randevu",
+            "desc": "Danışmanlık talebini doğrudan WhatsApp'a gönderen randevu formu."
+          },
+          "feature3": {
+            "title": "Arapça ve İngilizce",
+            "desc": "Doğru yazı yönüyle iki dil arasında geçiş; mevcut bölüm korunur."
+          },
+          "feature4": {
+            "title": "Deneyim ve rehberler",
+            "desc": "Deneyim ve projeler bölümleri, bilgi rehberleri kütüphanesi ve ayrı bir Hakkında sayfası."
+          }
+        }
+      },
       "arabiaSwim": {
         "shortTitle": "arabia-swim",
         "name": "Arabia Swim - Terapötik Yüzme",
@@ -475,27 +747,24 @@
           }
         }
       },
-      "economicsLessons": {
-        "shortTitle": "İktisat Dersleri Platformu",
-        "name": "Entegre İktisat Dersleri Platformu",
-        "status": "Geliştirme Aşamasında",
-        "tagline": "Abonelik sistemi ve kapsamlı akademik ilerleme takibi ile iktisat dersleri için gelişmiş eğitim platformu",
+      "cncVoice": {
+        "shortTitle": "Sesle kontrol edilen CNC",
+        "name": "CNC makinesini sesle kontrol eden Blender eklentisi",
+        "status": "Geliştiriliyor",
+        "expectedDuration": "İki ay",
+        "tagline": "Kullanıcının CNC makinesindeki işlerini komutları elle girmeden, sesiyle yapmasını sağlayan bir Blender eklentisi.",
         "features": {
           "feature1": {
-            "title": "Öne Çıkan Ana Sayfa",
-            "desc": "Öğrenciler için harika bir gezinme deneyimi sağlayan çekici kullanıcı arayüzü"
+            "title": "Sesli kontrol",
+            "desc": "Kullanıcı komut yazmak veya menülerde gezinmek yerine işleri sesiyle yapar."
           },
           "feature2": {
-            "title": "Abonelik Tabanlı İçerik",
-            "desc": "Pakete göre dersler için erişim sağlayan abonelik sistemi"
+            "title": "Blender içinde",
+            "desc": "Doğrudan Blender içinde çalışır; tasarım ve uygulama tek ortamda kalır."
           },
           "feature3": {
-            "title": "Akademik İlerleme Takibi",
-            "desc": "Akademik seviyeyi anlamak ve takip etmek için entegre yol haritası"
-          },
-          "feature4": {
-            "title": "Video ve Görsel İçerik",
-            "desc": "Videolar ve görsel açıklamaları yayınlamak için özel bölümler"
+            "title": "CNC makinesine bağlı",
+            "desc": "Blender'da tasarlanan işi CNC makinesinde gerçek üretime dönüştürür."
           }
         }
       }
@@ -554,15 +823,15 @@
         "intro": "Maliyet, projenin türüne ve gereksinimlerine bağlıdır:",
         "pricing": {
           "simple": "Basit tanıtım web sitesi (5-8 sayfa):",
-          "simplePrice": "$350'den başlayan fiyatlarla",
+          "simplePrice": "$300'den başlayan fiyatlarla",
           "medium": "Orta ölçekli şirket web sitesi (10-15 sayfa):",
           "mediumPrice": "$500'den başlayan fiyatlarla",
           "smallStore": "Küçük çevrimiçi mağaza (100 ürüne kadar):",
-          "smallStorePrice": "$700'den başlayan fiyatlarla",
+          "smallStorePrice": "$500'den başlayan fiyatlarla",
           "largeStore": "Büyük çevrimiçi mağaza (100'den fazla ürün):",
           "largeStorePrice": "$1,500'den başlayan fiyatlarla",
           "webapp": "Özel web uygulaması:",
-          "webappPrice": "$1,200'den başlayan fiyatlarla"
+          "webappPrice": "$1,000'den başlayan fiyatlarla"
         },
         "conclusion": "İhtiyaçlarınızı tam olarak anladıktan sonra detaylı ve ücretsiz bir teklif sunuyoruz."
       },
@@ -636,6 +905,9 @@
     }
   },
   "reviewSystem": {
+    "loadError": "Değerlendirmeler yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+    "submitError": "Değerlendirmeniz kaydedilemedi. Yazdığınız metin korundu; lütfen tekrar deneyin.",
+    "submitSuccess": "Değerlendirmeniz başarıyla kaydedildi.",
     "title": "Değerlendirmeler",
     "reviewsCount": "değerlendirme",
     "addReviewTitle": "Değerlendirmenizi Ekleyin",

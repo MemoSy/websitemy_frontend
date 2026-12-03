@@ -24,7 +24,7 @@ const MayaAvatar: React.FC<MayaAvatarProps> = ({
     .join(" ");
 
   return (
-    <div className={rootClass} aria-label="Maya secretary avatar" role="img">
+    <div className={rootClass} aria-hidden="true">
       <div className="maya-avatar__card">
         <div className="maya-avatar__face maya-avatar__face--front" aria-hidden="true">
           <svg

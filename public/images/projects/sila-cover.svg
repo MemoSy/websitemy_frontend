@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <title>Sila — PC and phone streaming illustration</title>
+  <desc>A temporary illustrative cover for Sila, not a screenshot of the application.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1200" y2="630" gradientUnits="userSpaceOnUse"><stop stop-color="#182430"/><stop offset="1" stop-color="#090E16"/></linearGradient>
+    <linearGradient id="gold" x1="350" y1="130" x2="850" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#F5DFB0"/><stop offset="1" stop-color="#AD8043"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#DAB77C" stop-opacity=".15"/><stop offset="1" stop-color="#DAB77C" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <ellipse cx="600" cy="300" rx="540" ry="320" fill="url(#glow)"/>
+  <rect x="36" y="36" width="1128" height="558" rx="28" stroke="#E5C58D" stroke-opacity=".16"/>
+  <text x="600" y="151" text-anchor="middle" fill="#F5E8CB" font-family="Segoe UI,Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="13">SILA</text>
+  <text x="600" y="191" text-anchor="middle" fill="#B8B7B5" font-family="Segoe UI,Arial,sans-serif" font-size="20" letter-spacing="4">PC · ANDROID · REMOTE CONTROL</text>
+  <rect x="219" y="249" width="432" height="237" rx="17" fill="#111C29" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="233" y="263" width="404" height="199" rx="7" fill="#1D3042"/>
+  <path d="M234 416L337 336L413 396L511 300L637 411V462H234Z" fill="#2D4B5F"/>
+  <circle cx="552" cy="305" r="18" fill="#D7B87F" fill-opacity=".8"/>
+  <path d="M405 488V514H465V488M348 517H522" stroke="#C1A474" stroke-width="6" stroke-linecap="round"/>
+  <rect x="790" y="234" width="155" height="284" rx="28" fill="#0C1520" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="801" y="254" width="133" height="243" rx="17" fill="#1D3042"/>
+  <path d="M802 431L846 372L878 409L909 349L934 392V497H802Z" fill="#2D4B5F"/>
+  <circle cx="901" cy="296" r="12" fill="#D7B87F" fill-opacity=".8"/>
+  <path d="M850 245H884M855 506H880" stroke="#C1A474" stroke-width="3" stroke-linecap="round"/>
+  <path d="M680 345H757M680 382H757" stroke="#DFBE86" stroke-width="3" stroke-dasharray="7 8"/>
+  <circle cx="680" cy="345" r="5" fill="#DFBE86"/><circle cx="757" cy="382" r="5" fill="#DFBE86"/>
+  <text x="600" y="563" text-anchor="middle" fill="#D7C6A6" font-family="Segoe UI,Arial,sans-serif" font-size="17" letter-spacing="4">A WEBSITEMY PRODUCT</text>
+</svg>

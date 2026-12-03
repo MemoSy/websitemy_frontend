@@ -1,237 +1,134 @@
 import { motion } from "framer-motion";
-import { Users, Target, Award, Lightbulb } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import SEO from "../components/SEO/SEO";
+import { Kicker, Reveal, SectionHeading, SwipeHint, pad2, trackSpotlight } from "../components/design/motion";
+import { CONTAINER, ContactCta, PageHero } from "../components/design/PageShell";
 
+// Colour pools for the granite value cards.
+const POOLS: Array<[string, string]> = [
+  ["rgba(34, 211, 238, 0.18)", "rgba(167, 139, 250, 0.14)"],
+  ["rgba(251, 191, 36, 0.14)", "rgba(248, 113, 113, 0.1)"],
+  ["rgba(52, 211, 153, 0.16)", "rgba(56, 189, 248, 0.12)"],
+  ["rgba(167, 139, 250, 0.2)", "rgba(244, 114, 182, 0.1)"],
+];
+
+const TEAM_IMAGES = ["/images/team/member-1.webp", "/images/team/member-2.webp", "/images/team/member-4.webp"];
+
+/** About: mission statement, values, team, then the shared contact call to action. */
 const About = () => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.dir() === "rtl";
 
-  const values = [
-    {
-      icon: Target,
-      title: t("about.values.vision.title"),
-      description: t("about.values.vision.description"),
-    },
-    {
-      icon: Lightbulb,
-      title: t("about.values.innovation.title"),
-      description: t("about.values.innovation.description"),
-    },
-    {
-      icon: Users,
-      title: t("about.values.team.title"),
-      description: t("about.values.team.description"),
-    },
-    {
-      icon: Award,
-      title: t("about.values.quality.title"),
-      description: t("about.values.quality.description"),
-    },
-  ];
+  const values = ["vision", "innovation", "team", "quality"].map((key) => ({
+    key,
+    title: t(`about.values.${key}.title`),
+    description: t(`about.values.${key}.description`),
+  }));
 
-  const team = [
-    {
-      name: t("about.teamSection.members.member1.name"),
-      role: t("about.teamSection.members.member1.role"),
-      image: "/images/team/member-1.webp",
-      skills: t("about.teamSection.members.member1.skills", {
-        returnObjects: true,
-      }) as string[],
-    },
-    {
-      name: t("about.teamSection.members.member2.name"),
-      role: t("about.teamSection.members.member2.role"),
-      image: "/images/team/member-2.webp",
-      skills: t("about.teamSection.members.member2.skills", {
-        returnObjects: true,
-      }) as string[],
-    },
-    {
-      name: t("about.teamSection.members.member3.name"),
-      role: t("about.teamSection.members.member3.role"),
-      image: "/images/team/member-3.webp",
-      skills: t("about.teamSection.members.member3.skills", {
-        returnObjects: true,
-      }) as string[],
-    },
-    {
-      name: t("about.teamSection.members.member4.name"),
-      role: t("about.teamSection.members.member4.role"),
-      image: "/images/team/member-4.webp",
-      skills: t("about.teamSection.members.member4.skills", {
-        returnObjects: true,
-      }) as string[],
-    },
-  ];
+  const skillsFor = (n: number): string[] => {
+    const res = t(`about.teamSection.members.member${n}.skills`, { returnObjects: true });
+    return Array.isArray(res) ? (res as string[]) : [];
+  };
+
+  const team = [1, 2, 3].map((n, i) => ({
+    name: t(`about.teamSection.members.member${n}.name`),
+    role: t(`about.teamSection.members.member${n}.role`),
+    image: TEAM_IMAGES[i],
+    skills: skillsFor(n),
+  }));
 
   return (
-    <div className="min-h-screen py-20">
+    <div dir={i18n.dir()} className="pd relative min-h-screen overflow-x-clip pb-24">
       <SEO
         title={`${t("about.title")} - WebSiteMy`}
         description={t("about.subtitle")}
         keywords="فريق تطوير, مطورين محترفين, شركة تطوير مواقع, خبرة في التطوير, فريق عمل متخصص"
         url="/about"
       />
-      <div className="container mx-auto px-4 xl:px-0">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className={`text-center mb-20 ${
-            isRTL ? "text-right" : "text-left"
-          } md:text-center`}
-        >
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            {t("about.title")}
-          </h1>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            {t("about.subtitle")}
-          </p>
-        </motion.div>
 
-        {/* Mission Statement */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-20"
-        >
-          <div
-            className={`bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 md:p-12 border border-gray-700 text-center ${
-              isRTL ? "text-right" : "text-left"
-            } md:text-center`}
-          >
-            <h2 className="text-3xl font-bold text-white mb-6">
-              {t("about.mission.title")}
-            </h2>
-            <p className="text-lg text-gray-300 leading-relaxed max-w-4xl mx-auto">
-              "{t("about.mission.description")}"
+      <PageHero kicker={t("pages.about.kicker")} title={<span className="pd-gradient-text">{t("about.title")}</span>} subtitle={t("about.subtitle")} />
+
+      <div className={CONTAINER}>
+        {/* ---------- Mission ---------- */}
+        <section className="pd-band pd-band--mesh mt-20 py-20 md:mt-28 md:py-28">
+          <Reveal>
+            <Kicker>{t("about.mission.title")}</Kicker>
+            <p className="max-w-[40ch] text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold leading-[1.55] text-[var(--pd-text)] [text-wrap:balance]">
+              {t("about.mission.description")}
             </p>
-          </div>
-        </motion.div>
+            <motion.span
+              aria-hidden="true"
+              className="mt-10 block h-px bg-gradient-to-l from-[var(--pd-accent)] to-[var(--pd-accent-2)]"
+              initial={{ width: 0 }}
+              whileInView={{ width: 120 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.2 }}
+            />
+          </Reveal>
+        </section>
 
-        {/* Values */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mb-20"
-        >
-          <h2 className="text-3xl font-bold text-white text-center mb-12">
-            {t("about.values.title")}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => {
-              const Icon = value.icon;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
-                  className={`bg-gradient-to-r from-gray-900 to-gray-800 rounded-xl p-6 border border-gray-700 hover:border-cyan-500/50 transition-all duration-300 group ${
-                    isRTL ? "text-right" : "text-left"
-                  }`}
+        {/* ---------- Values ---------- */}
+        <section className="pt-20 md:pt-28">
+          <SectionHeading kicker={t("pages.about.valuesKicker")} title={t("about.values.title")} />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 xl:grid-cols-4">
+            {values.map((value, i) => (
+              <Reveal key={value.key} delay={i * 0.06}>
+                <article
+                  onPointerMove={trackSpotlight}
+                  style={{ ["--g1" as string]: POOLS[i][0], ["--g2" as string]: POOLS[i][1] }}
+                  className="pd-spot pd-granite group flex h-full flex-col gap-6 rounded-[1.75rem] p-6 md:p-7"
                 >
-                  <div
-                    className={`inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-xl mb-4 group-hover:scale-110 transition-transform ${
-                      isRTL
-                        ? "float-right ml-0 mr-auto"
-                        : "float-left mr-0 ml-auto"
-                    }`}
-                  >
-                    <Icon className="w-6 h-6 text-white" />
+                  <span className="pd-num text-[2.75rem]" aria-hidden="true">
+                    {pad2(i + 1)}
+                  </span>
+                  <div className="mt-auto flex flex-col gap-2.5">
+                    <h3 className="text-xl font-extrabold text-[var(--pd-text)]">{value.title}</h3>
+                    <p className="text-[15px] leading-[1.9] text-[var(--pd-muted)]">{value.description}</p>
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3 clear-both">
-                    {value.title}
-                  </h3>
-                  <p className="text-gray-400 leading-relaxed">
-                    {value.description}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
-
-        {/* Team */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mb-20"
-        >
-          <h2 className="text-3xl font-bold text-white text-center mb-12">
-            {t("about.teamSection.title")}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((member, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.7 + index * 0.1 }}
-                className={`bg-gradient-to-r from-gray-900 to-gray-800 rounded-xl p-6 border border-gray-700 hover:border-cyan-500/50 transition-all duration-300 group ${
-                  isRTL ? "text-right" : "text-left"
-                } text-center`}
-              >
-                <div className="relative mb-4">
-                  <img
-                    src={member.image}
-                    alt={`${member.name} - ${member.role}`}
-                    className="w-24 h-24 rounded-full mx-auto object-cover border-4 border-gray-700 group-hover:border-cyan-500/50 transition-all"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-cyan-500/20 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  {member.name}
-                </h3>
-                <p className="text-cyan-400 mb-4">{member.role}</p>
-                <div className="flex flex-wrap gap-2 justify-center">
-                  {member.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1 bg-gray-800/50 border border-gray-600 rounded-full text-xs text-gray-300"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
+                </article>
+              </Reveal>
             ))}
           </div>
-        </motion.div>
+        </section>
 
-        {/* Call to Action */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="text-center"
-        >
-          <div
-            className={`bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-2xl p-8 md:p-12 border border-cyan-500/30 ${
-              isRTL ? "text-right" : "text-left"
-            } md:text-center`}
-          >
-            <h2 className="text-3xl font-bold text-white mb-6">
-              {t("about.cta.title")}
-            </h2>
-            <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-              {t("about.cta.description")}
-            </p>
-            <motion.a
-              href="/contact"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-block px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-xl hover:from-cyan-600 hover:to-purple-600 transition-all font-medium text-lg"
-            >
-              {t("about.cta.button")}
-            </motion.a>
+        {/* ---------- Team ---------- */}
+        <section className="pd-band pd-band--dots mt-24 py-20 md:mt-32 md:py-28">
+          <SectionHeading kicker={t("pages.about.teamKicker")} title={t("about.teamSection.title")} />
+          <div className="no-scrollbar -mx-4 grid snap-x snap-mandatory auto-cols-[82%] grid-flow-col gap-4 overflow-x-auto px-4 pb-2 sm:auto-cols-[46%] md:mx-0 md:grid-flow-row md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
+            {team.map((member, i) => (
+              <Reveal key={member.name} delay={i * 0.08} className="snap-start">
+                <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[var(--pd-line)] bg-[var(--pd-raise)] transition-colors hover:border-cyan-400/40">
+                  <div className="relative aspect-[4/3.6] overflow-hidden bg-[var(--pd-bg-solid-2)]">
+                    <img
+                      src={member.image}
+                      alt={`${member.name} - ${member.role}`}
+                      loading="lazy"
+                      className={`absolute inset-0 h-full w-full transition-transform duration-700 ease-out ${
+                        member.image.includes("member-4") ? "object-contain p-8 group-hover:scale-105" : "object-cover object-top group-hover:scale-[1.04]"
+                      }`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141D33] via-transparent to-transparent" />
+                    <span className="absolute bottom-4 start-4 rounded-full border border-cyan-400/35 bg-[#0E1526]/80 px-3.5 py-1 text-xs font-semibold text-cyan-200 backdrop-blur-md">
+                      {member.role}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-4 p-6">
+                    <h3 className="text-2xl font-extrabold text-[var(--pd-text)]">{member.name}</h3>
+                    <div className="mt-auto flex flex-wrap gap-2 border-t border-[var(--pd-line)] pt-4">
+                      {member.skills.map((skill) => (
+                        <span key={skill} className="rounded-full border border-[var(--pd-line)] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[var(--pd-text)]/85">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
-        </motion.div>
+          <SwipeHint>{t("home.swipeHint")}</SwipeHint>
+        </section>
+
+        <ContactCta title={t("about.cta.title")} text={t("about.cta.description")} />
       </div>
     </div>
   );

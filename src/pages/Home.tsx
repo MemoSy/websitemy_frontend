@@ -1,7 +1,7 @@
 import SEO from "../components/SEO/SEO";
 import ProjectTabs from "../components/UI/ProjectTabs";
 import TestimonialsSection from "../components/UI/TestimonialsSection";
-import StackCards from "../components/UI/StackCards";
+import ProcessTimeline from "../components/Home/sections/ProcessTimeline";
 import { Helmet } from "react-helmet-async";
 
 // Import Home Page Sections
@@ -22,7 +22,7 @@ const faqSchema = {
       "name": "ما هي تكلفة تصميم موقع إلكتروني؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "تبدأ أسعارنا من 250$ للمواقع الشخصية، 500$ للمتاجر الإلكترونية، و1000$ لتطبيقات الستارت أب. نقدم حالياً خصم 40% على جميع الخدمات."
+        "text": "تبدأ أسعارنا من 300$ للمواقع الشخصية، و500$ للمتاجر الإلكترونية، و1000$ لتطبيقات الستارت أب، ويرتفع السعر حسب حجم المشروع وتفاصيله."
       }
     },
     {
@@ -30,7 +30,7 @@ const faqSchema = {
       "name": "كم يستغرق تطوير موقع إلكتروني؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "يعتمد على حجم المشروع. المواقع الشخصية: 1-2 أسبوع، المتاجر الإلكترونية: 2-4 أسابيع، تطبيقات الستارت أب: 4-6 أسابيع."
+        "text": "يعتمد على حجم المشروع. الموقع التعريفي البسيط: 2-3 أسابيع، موقع الشركة المتوسط: 3-4 أسابيع، المتجر الإلكتروني: 4-6 أسابيع، التطبيق المخصص: 6-10 أسابيع."
       }
     },
     {
@@ -38,7 +38,7 @@ const faqSchema = {
       "name": "هل تقدمون دعم فني بعد التسليم؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "نعم، نقدم دعم فني مجاني لمدة 3 أشهر بعد التسليم، ودعم مستمر على مدار الساعة لعملائنا."
+        "text": "نعم، نقدم شهراً كاملاً من الدعم الفني المجاني بعد التسليم، ونرد على استفساراتك بأسرع وقت."
       }
     },
     {
@@ -64,8 +64,8 @@ const HomeNew = () => {
   return (
     <>
       <SEO
-        title="WebSiteMy | تصميم مواقع احترافية وتطوير متاجر إلكترونية - خصم 40%"
-        description="شركة WebSiteMy لتصميم وتطوير المواقع الإلكترونية والمتاجر الرقمية. نقدم حلول ويب متكاملة: تصميم احترافي، برمجة متقدمة، استضافة آمنة، دعم فني 24/7. أسعار تبدأ من 250$"
+        title="WebSiteMy | تصميم مواقع احترافية وتطوير متاجر إلكترونية"
+        description="شركة WebSiteMy لتصميم وتطوير المواقع الإلكترونية والمتاجر الرقمية. نقدم حلول ويب متكاملة: تصميم احترافي، برمجة متقدمة، استضافة آمنة، ودعم فني سريع. أسعار تبدأ من 300$"
         keywords="تصميم مواقع, تطوير مواقع, متجر إلكتروني, برمجة مواقع, تصميم متاجر, شركة تصميم مواقع, أفضل شركة تطوير ويب, تصميم مواقع احترافية, WebSiteMy, موقع شخصي, تطبيق ستارت أب"
         url="/"
       />
@@ -77,6 +77,8 @@ const HomeNew = () => {
         </script>
       </Helmet>
 
+      {/* Shared navy base and design tokens (see .pd in index.css). */}
+      <div className="pd">
       {/* Hero Section - الرئيسية  */}
       <HeroSection />
 
@@ -86,8 +88,8 @@ const HomeNew = () => {
       {/* Portfolio - معرض الأعمال */}
       <ProjectTabs />
 
-      {/* How We Work - Stack Cards Effect */}
-      <StackCards />
+      {/* How We Work - scroll timeline */}
+      <ProcessTimeline />
 
       {/* Current Projects Section - المشاريع الحالية */}
       <CurrentProjectsSection />
@@ -97,6 +99,7 @@ const HomeNew = () => {
 
       {/* FAQ Section - الأسئلة الشائعة */}
       <FAQSection />
+      </div>
     </>
   );
 };

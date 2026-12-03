@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
   X,
@@ -113,8 +113,9 @@ const additionalFeatures = [
 ];
 
 const CostCalculatorModal = ({ isOpen, onClose, preSelectedService }: CostCalculatorModalProps) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isRTL = i18n.dir() === "rtl";
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   // الخطوة الحالية
   const [step, setStep] = useState(1);
@@ -276,15 +277,38 @@ ${discountText}
 
   // منع التمرير عند فتح المودال
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+      const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), a[href], [tabindex="0"]') || []).filter(element => element.getClientRects().length > 0);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    window.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      window.removeEventListener("keydown", dismissOnEscape);
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -301,7 +325,11 @@ ${discountText}
 
       {/* Modal */}
       <div
-        className={`relative bg-[#0A0E27] border border-[#00D9FF]/20 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-[0_0_60px_rgba(0,217,255,0.2)] ${
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cost-calculator-title"
+        className={`relative bg-[#0A0E27] border border-[#00D9FF]/20 rounded-2xl w-full max-w-2xl max-h-[90dvh] overflow-y-auto shadow-[0_0_60px_rgba(0,217,255,0.2)] ${
           isRTL ? "text-right" : "text-left"
         }`}
         dir={isRTL ? "rtl" : "ltr"}
@@ -313,7 +341,7 @@ ${discountText}
               <Sparkles className="w-5 h-5 text-[#00D9FF]" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">
+              <h2 id="cost-calculator-title" className="text-xl font-bold text-white">
                 {isRTL ? "حساب تكلفة المشروع" : "Project Cost Calculator"}
               </h2>
               <p className="text-[#A0AEC0] text-sm">
@@ -322,6 +350,8 @@ ${discountText}
             </div>
           </div>
           <button
+            type="button"
+            aria-label={t("siteAudit.closeCalculator")}
             onClick={onClose}
             className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"
           >

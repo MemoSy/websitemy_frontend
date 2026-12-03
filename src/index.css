@@ -663,10 +663,21 @@ img {
   font-display: swap;
 }
 
-/* SEO-friendly focus styles */
+/* Focus ring for keyboard users only. A mouse click or a tap no longer draws
+   a frame around buttons (e.g. the FAQ and challenge rows), while anyone
+   moving through the page with Tab still sees where they are. */
 *:focus {
+  outline: none;
+}
+*:focus-visible {
   outline: 2px solid #00d4ff;
   outline-offset: 2px;
+}
+/* Some buttons keep the browser's tap highlight on phones; remove that flash too. */
+button,
+a,
+[role="tab"] {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Skip to content link for accessibility */
@@ -788,4 +799,229 @@ img {
   word-spacing: 0.1em;
   font-feature-settings: "liga" on, "calt" on, "kern" on;
   text-rendering: optimizeLegibility;
+}
+
+/* ---------- Project detail page ---------- */
+.tech-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.tech-marquee-track {
+  animation: tech-marquee linear infinite;
+}
+@keyframes tech-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee { -webkit-mask-image: none; mask-image: none; }
+  .tech-marquee-track { animation: none; width: auto; flex-wrap: wrap; }
+  .tech-marquee-extra { display: none; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* While the mobile project action bar is showing, lift the floating
+   assistant above it and hide the duplicate WhatsApp bubble. */
+@media (max-width: 1023px) {
+  body.has-project-bar .ai-assistant-container {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    transition: bottom 0.3s ease;
+  }
+  body.has-project-bar .floating-wa { display: none; }
+}
+
+/* ---------- Site design tokens (shared by the home and project pages) ----------
+   One navy base with surfaces built from white overlays (the Material dark
+   elevation model), so every layer reads as the same family. Text colors meet
+   WCAG AA on every surface. */
+:root {
+  --pd-bg: #0E1526;
+  --pd-bg-solid-2: #141D33;
+  --pd-raise: rgba(255, 255, 255, 0.035);
+  --pd-raise-2: rgba(255, 255, 255, 0.065);
+  --pd-line: rgba(255, 255, 255, 0.09);
+  --pd-line-strong: rgba(255, 255, 255, 0.16);
+  --pd-text: #E8EDF6;
+  --pd-muted: #9BA8C0;
+  --pd-subtle: #6B7894;
+  --pd-accent: #22D3EE;
+  --pd-accent-2: #A78BFA;
+}
+/* Sets the shared navy base on a page (project page, home page). */
+.pd {
+  background: var(--pd-bg);
+  color: var(--pd-text);
+}
+
+/* Outlined index numerals, filled with the accent on hover. */
+.pd-num {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(155, 168, 192, 0.45);
+  transition: -webkit-text-stroke-color 0.3s ease, color 0.3s ease;
+}
+.group:hover .pd-num,
+.pd-num.is-active {
+  -webkit-text-stroke-color: var(--pd-accent);
+}
+
+/* Cards that light up under the pointer (position set from JS as --x/--y). */
+.pd-spot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--pd-raise);
+  border: 1px solid var(--pd-line);
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+.pd-spot::before,
+.pd-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.pd-spot::before {
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(34, 211, 238, 0.1), transparent 45%);
+}
+.pd-spot::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(34, 211, 238, 0.55), rgba(167, 139, 250, 0.25) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.pd-spot:hover::before,
+.pd-spot:hover::after {
+  opacity: 1;
+}
+.pd-spot:hover {
+  background-color: var(--pd-raise-2);
+}
+
+/* Slowly rotating gradient border for the closing call to action. */
+@property --pd-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.pd-cta {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--pd-bg-solid-2), var(--pd-bg-solid-2)) padding-box,
+    conic-gradient(from var(--pd-angle), rgba(34, 211, 238, 0.9), rgba(167, 139, 250, 0.9), rgba(34, 211, 238, 0.15), rgba(34, 211, 238, 0.9)) border-box;
+  animation: pd-spin 8s linear infinite;
+}
+@keyframes pd-spin {
+  to { --pd-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-cta { animation: none; }
+}
+
+.pd-gradient-text {
+  background: linear-gradient(120deg, #67E8F9 0%, #A5B4FC 55%, #C4B5FD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* On the project page the scrolled header takes the page's navy instead of black. */
+body:has(.pd) header.bg-black\/80 {
+  background-color: rgba(14, 21, 38, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Project page: alternating section backgrounds ----------
+   A band is drawn behind its section and spans the full page width (it is
+   oversized and clipped by the page wrapper, because sections sit in a
+   column that is not centred). Soft masked edges, no hard borders. */
+.pd-band {
+  position: relative;
+  isolation: isolate;
+}
+.pd-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: 300vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+/* Multi-colour light over a fine grid. */
+.pd-band--mesh::before {
+  background:
+    radial-gradient(28% 50% at 62% 18%, rgba(34, 211, 238, 0.13), transparent 70%),
+    radial-gradient(24% 48% at 40% 85%, rgba(167, 139, 250, 0.14), transparent 70%),
+    radial-gradient(18% 36% at 50% 55%, rgba(52, 211, 153, 0.06), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 56px 56px,
+    #111A30;
+}
+/* Dot field with a cool-to-violet wash. */
+.pd-band--dots::before {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    radial-gradient(30% 60% at 58% 50%, rgba(56, 189, 248, 0.15), transparent 70%),
+    radial-gradient(26% 60% at 42% 40%, rgba(192, 132, 252, 0.14), transparent 70%),
+    #101830;
+}
+/* Diagonal hairlines. */
+.pd-band--lines::before {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 16px),
+    radial-gradient(30% 60% at 55% 30%, rgba(34, 211, 238, 0.08), transparent 70%),
+    #10182E;
+}
+
+/* ---------- Glass info card ---------- */
+.pd-glass {
+  /* No position here: the element is sticky, which already anchors ::before. */
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 55%),
+    rgba(20, 29, 51, 0.55);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 70px -30px rgba(0, 0, 0, 0.7);
+}
+.pd-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 11px),
+    radial-gradient(60% 45% at 85% 0%, rgba(34, 211, 238, 0.22), transparent 70%),
+    radial-gradient(55% 40% at 10% 100%, rgba(167, 139, 250, 0.2), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.35));
+  mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- Granite feature cards ----------
+   Per-card colour pools (--g1/--g2 set inline) under a fine speckle grain. */
+.pd-granite {
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(110% 80% at 100% 0%, var(--g1, rgba(34, 211, 238, 0.16)), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, var(--g2, rgba(167, 139, 250, 0.14)), transparent 65%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+}
+.pd-granite:hover {
+  background-color: rgba(255, 255, 255, 0.05);
 }

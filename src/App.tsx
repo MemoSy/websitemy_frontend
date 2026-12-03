@@ -98,7 +98,7 @@ function App() {
         {/* Google Search Console Verification */}
         {GOOGLE_SEARCH_CONSOLE_CODE && <GoogleSearchConsole verificationCode={GOOGLE_SEARCH_CONSOLE_CODE} />}
         
-        <div className="min-h-screen bg-black text-white relative overflow-x-hidden">
+        <div className="min-h-screen bg-black text-white relative overflow-x-hidden supports-[overflow:clip]:overflow-x-clip">
           
           {/* مؤشر مخصص - Lazy loaded */}
           <Suspense fallback={null}>
