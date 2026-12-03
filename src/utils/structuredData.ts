@@ -5,7 +5,7 @@ export const getOrganizationSchema = () => ({
   "alternateName": "موقعي",
   "description": "شركة تطوير ويب متخصصة في إنشاء مواقع إلكترونية وتطبيقات ويب متقدمة. نحول أفكارك إلى واقع رقمي بأحدث التقنيات.",
   "url": "https://www.websitemy.com",
-  "logo": "https://www.websitemy.com/logo1.png",
+  "logo": "https://www.websitemy.com/images/brand/icon-512.png",
   "foundingDate": "2020",
   "areaServed": ["Saudi Arabia", "UAE", "Turkey", "Syria"],
   "knowsLanguage": ["Arabic", "English", "Turkish"],
@@ -98,7 +98,7 @@ export const getWebSiteSchema = () => ({
   "publisher": {
     "@type": "Organization",
     "name": "WebSiteMy",
-    "logo": "https://www.websitemy.com/logo1.png"
+    "logo": "https://www.websitemy.com/images/brand/icon-512.png"
   }
 });
 

@@ -19,7 +19,7 @@ const SEO: React.FC<SEOProps> = ({
   title = 'websitemy ➡ لتطوير الويب',
   description = 'شركة تطوير ويب متخصصة في إنشاء مواقع إلكترونية وتطبيقات ويب متقدمة. نحول أفكارك إلى واقع رقمي بأحدث التقنيات.',
   keywords = 'تطوير مواقع, تطبيقات ويب, برمجة, تصميم مواقع, تطوير واجهات, React, TypeScript, NestJS, WebSiteMy',
-  image = 'https://www.websitemy.com/logo1.png',
+  image = 'https://www.websitemy.com/images/brand/og-image.png',
   url = 'https://www.websitemy.com',
   type = 'website',
   author = 'WebSiteMy',
@@ -82,7 +82,7 @@ const SEO: React.FC<SEOProps> = ({
           "name": "WebSiteMy",
           "description": description,
           "url": "https://www.websitemy.com",
-          "logo": "https://www.websitemy.com/logo1.png",
+          "logo": "https://www.websitemy.com/images/brand/icon-512.png",
           "contactPoint": {
             "@type": "ContactPoint",
             "email": "ahmeddalhalabi1@gmail.com",

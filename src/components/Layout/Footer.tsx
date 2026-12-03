@@ -7,9 +7,9 @@ const WHATSAPP_NUMBER = "905313345111";
 const SOCIAL = [
   { href: "https://github.com/MemoSy", label: "GitHub", Icon: Github },
   { href: "https://www.linkedin.com/in/mahmudalmubayed/", label: "LinkedIn", Icon: Linkedin },
-  { href: "https://x.com/Memosy2009", label: "X (Twitter)", Icon: Twitter },
+  { href: "https://x.com/mahmoud_sy_code", label: "X (Twitter)", Icon: Twitter },
   { href: "https://www.facebook.com/websitemyy", label: "Facebook", Icon: Facebook },
-  { href: "https://www.youtube.com/@codelam", label: "YouTube", Icon: Youtube },
+  { href: "https://www.youtube.com/@websitemy", label: "YouTube", Icon: Youtube },
 ];
 
 const ColumnTitle = ({ children }: { children: string }) => (
@@ -64,7 +64,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-10">
           {/* Brand */}
           <div className="flex flex-col gap-6 sm:col-span-2 lg:col-span-1">
-            <img src="/images/logo.png" alt="WebSiteMy Logo" className="h-auto w-36" width="144" height="52" />
+            <img src="/images/brand/logo.svg" alt="WebSiteMy Logo" className="h-9 w-auto self-start" width="222" height="36" />
             <p className="max-w-[36ch] text-[17px] leading-[1.9] text-[var(--pd-muted)]">{t("footer.tagline")}</p>
             <div className="flex flex-wrap justify-start gap-2">
               {SOCIAL.map(({ href, label, Icon }) => (

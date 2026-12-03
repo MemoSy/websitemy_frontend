@@ -84,11 +84,11 @@ const Header = () => {
                 <LanguageSwitcher />
                 <Link to="/" className="flex items-center group">
                   <img
-                    src="/images/logo.png"
+                    src="/images/brand/logo.svg"
                     alt="شعار موقع WebSiteMy لتطوير المواقع الإلكترونية"
-                    className="w-36 h-auto"
-                    width="144"
-                    height="52"
+                    className="h-8 w-auto md:h-9"
+                    width="197"
+                    height="32"
                   />
                 </Link>
               </div>
@@ -187,11 +187,11 @@ const Header = () => {
               <div className="flex items-center gap-4">
                 <Link to="/" className="flex items-center group">
                   <img
-                    src="/images/logo.png"
+                    src="/images/brand/logo.svg"
                     alt="WebSiteMy Logo - Web Development"
-                    className="w-36 h-auto"
-                    width="144"
-                    height="52"
+                    className="h-8 w-auto md:h-9"
+                    width="197"
+                    height="32"
                   />
                 </Link>
                 <LanguageSwitcher />
